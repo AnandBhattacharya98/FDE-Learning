@@ -5,6 +5,7 @@ import { MANUAL, TYPE_LABEL, flatItems } from "../components/courseItems.js";
 import CourseNav from "../components/CourseNav.jsx";
 import ItemView from "../components/ItemView.jsx";
 import ClassMaterials from "../components/ClassMaterials.jsx";
+import RaiseHand from "../components/RaiseHand.jsx";
 import "../course.css";
 
 export default function Week() {
@@ -127,6 +128,8 @@ export default function Week() {
           </header>
 
           <ItemView week={week} item={item} progress={progress} onChange={refresh} />
+
+          <RaiseHand weekId={weekId} itemId={item.id} />
 
           <footer className="item-footer">
             {MANUAL.has(item.type) ? (

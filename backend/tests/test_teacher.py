@@ -308,3 +308,19 @@ def test_teachers_can_invite_but_not_remove_teachers(client, teacher, learner):
     assert row["added_by"] == "Ms Teacher"
     assert client.get(f"{API}/teacher/overview", headers=_google(uid)).status_code == 200
     assert client.delete(f"{API}/admin/teachers/{row['id']}", headers=teacher).status_code == 404
+
+
+def test_raise_hand_reaches_teachers_and_reply_comes_back(client, teacher, learner):
+    h, _ = learner
+    url = f"{API}/weeks/week-01/items/lesson-frontend/hand"
+    assert client.post(url, headers=h, json={"note": "CORS errors"}).json()["num"] == "1.3"
+    assert client.post(url, headers=h, json={"note": "still stuck"}).status_code == 201  # same hand, note updated
+    assert client.post(f"{API}/weeks/week-01/items/nope/hand", headers=h, json={}).status_code == 404
+    assert client.get(f"{API}/teacher/hands", headers=h).status_code == 404  # learners can't see the list
+    hands = client.get(f"{API}/teacher/hands", headers=teacher).json()["open"]
+    mine = [x for x in hands if x["note"] == "still stuck"]
+    assert len(mine) == 1 and mine[0]["who"] == "Lee Learner" and mine[0]["item_title"]
+    assert client.get(f"{API}/teacher/hands/count", headers=teacher).json()["open"] >= 1
+    client.post(f"{API}/teacher/hands/{mine[0]['id']}/help", headers=teacher, json={"reply": "Check the allowed origins"})
+    back = client.get(url, headers=h).json()["hand"]
+    assert back["status"] == "helped" and back["reply"] == "Check the allowed origins" and back["helped_by"] == "Ms Teacher"

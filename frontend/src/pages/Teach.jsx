@@ -9,17 +9,19 @@ import Cohort from "../components/Cohort.jsx";
 import Materials from "../components/teacher/Materials.jsx";
 import Quizzes from "../components/teacher/Quizzes.jsx";
 import Submissions from "../components/teacher/Submissions.jsx";
+import Hands from "../components/teacher/Hands.jsx";
 import { Icon, ago } from "../components/teacher/common.jsx";
 
 // Teacher mode. The API decides who gets in (TEACHER_EMAILS, teachers added in God mode, or the
 // admin, all signed in with Google); this page only hides itself from everyone else.
 
-const TABS = [["overview", "Overview"], ["materials", "Materials"], ["quizzes", "Quizzes"], ["submissions", "Submissions"],
+const TABS = [["overview", "Overview"], ["hands", "Raised hands"], ["materials", "Materials"], ["quizzes", "Quizzes"], ["submissions", "Submissions"],
   ["cohort", "Cohort"], ["announcements", "Announcements"], ["teachers", "Teachers"]];
 
 function Overview({ data, go }) {
   const c = data.counts;
   const todo = [
+    c.hands_open && [`${c.hands_open} learner${c.hands_open === 1 ? " has" : "s have"} a hand up`, "hands"],
     c.needs_review && [`${c.needs_review} project submission${c.needs_review === 1 ? "" : "s"} to review`, "submissions"],
     c.quizzes_draft && [`${c.quizzes_draft} quiz draft${c.quizzes_draft === 1 ? "" : "s"} to check and publish`, "quizzes"],
     c.materials - c.materials_published > 0 && [`${c.materials - c.materials_published} unpublished material${c.materials - c.materials_published === 1 ? "" : "s"}`, "materials"],
@@ -172,11 +174,13 @@ export default function Teach() {
             {TABS.map(([k, l]) => (
               <button key={k} type="button" role="tab" aria-selected={tab === k} onClick={() => go(k)}>
                 {l}{k === "submissions" && c.needs_review > 0 && <span className="tc-badge">{c.needs_review}</span>}
+                {k === "hands" && c.hands_open > 0 && <span className="tc-badge">{c.hands_open}</span>}
               </button>
             ))}
           </div>
           <div role="tabpanel">
             {tab === "overview" && <Overview data={data} go={go} />}
+            {tab === "hands" && <Hands onChange={load} />}
             {tab === "materials" && <Materials weeks={data.weeks} maxMb={data.setup.max_upload_mb} onChange={load} />}
             {tab === "quizzes" && <Quizzes weeks={data.weeks} onChange={load} />}
             {tab === "submissions" && <Submissions onChange={load} />}

@@ -436,3 +436,6 @@ button.call-btn:hover { background: rgba(255, 255, 255, 0.2); }
   html { scroll-behavior: auto; }
 }
 .page-band .progress-bar, .hero-frame .progress-bar { background: rgba(16, 24, 40, 0.08); }
+
+/* Raised-hands count on the Teach link; stays visible when phone links show icons only. */
+.nav-link .nav-badge { display: inline-block !important; min-width: 18px; padding: 0 5px; border-radius: 999px; background: var(--accent); color: var(--accent-text); font-size: var(--fs-xs); line-height: 18px; text-align: center; }

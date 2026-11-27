@@ -45,6 +45,9 @@ New tables (`fde_teachers`, `fde_materials`, `fde_material_files`, `fde_teacher_
   can't replace it; you can still regrade).
 - **Cohort**: the same learner list and stats drawer as God mode. Teachers and admins aren't counted as learners.
 - **Announcements**: posts shown at the top of every learner's home page (pinned ones first).
+- **Raised hands**: learners who pressed "I'm stuck" on a lesson, oldest first, with their note. Reply and
+  mark helped; the reply shows on that lesson for the learner. The Teach link in the top bar shows how many are
+  waiting (refreshed every minute). Every teacher sees every hand; teachers aren't assigned to weeks.
 - **Teachers**: invite a colleague by email; they become a teacher the next time they sign in with
   Google. The list shows who invited whom. Only the admin can remove a teacher (God mode).
 
