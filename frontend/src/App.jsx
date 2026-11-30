@@ -1,4 +1,5 @@
-import { Suspense, lazy } from "react";
+import { Suspense, lazy, useEffect, useState } from "react";
+import { api } from "./api.js";
 import { Link, NavLink, Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { useAuth } from "./auth.jsx";
 import Login from "./pages/Login.jsx";
@@ -28,8 +29,22 @@ function BrandMark() {
   );
 }
 
+// Teachers see how many learners have a hand up, on the Teach link, refreshed every minute.
+function useOpenHands(isTeacher) {
+  const [n, setN] = useState(0);
+  useEffect(() => {
+    if (!isTeacher) return undefined;
+    const get = () => api("/teacher/hands/count").then((r) => setN(r.open)).catch(() => {});
+    get();
+    const t = setInterval(get, 60000);
+    return () => clearInterval(t);
+  }, [isTeacher]);
+  return n;
+}
+
 export default function App() {
   const { user, signOut } = useAuth();
+  const hands = useOpenHands(!!user?.teacher);
   return (
     <>
       <header className={`topbar${user ? " authed" : ""}`}>
@@ -47,9 +62,11 @@ export default function App() {
               </NavLink>
             )}
             {user?.teacher && (
-              <NavLink to="/teach" className={({ isActive }) => `nav-link${isActive ? " active" : ""}`} title="Teacher mode">
+              <NavLink to={hands ? "/teach?tab=hands" : "/teach"} className={({ isActive }) => `nav-link${isActive ? " active" : ""}`}
+                       title={hands ? `Teacher mode: ${hands} raised hand${hands === 1 ? "" : "s"}` : "Teacher mode"}>
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-5 9 5-9 5-9-5zM7 11.5V16c0 1.5 2.2 3 5 3s5-1.5 5-3v-4.5" /></svg>
                 <span>Teach</span>
+                {hands > 0 && <b className="nav-badge" aria-label={`${hands} raised hand${hands === 1 ? "" : "s"}`}>{hands}</b>}
               </NavLink>
             )}
             {user?.admin && (

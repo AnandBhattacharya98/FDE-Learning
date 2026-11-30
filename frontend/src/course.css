@@ -148,3 +148,5 @@ a.topic-chip:hover { background: var(--accent); color: var(--accent-text); }
 
 /* Course number in front of each item title, e.g. "1.4". */
 .item-num { color: var(--muted); font-variant-numeric: tabular-nums; font-weight: 500; margin-right: 2px; }
+.hand-box { margin-top: var(--sp-5); }
+.hand-box .notice { margin-bottom: var(--sp-3); }

@@ -1,4 +1,3 @@
-<<<<<<< Updated upstream
 """Teacher mode: the /teach dashboard for course authors.
 
 Who is a teacher (checked on the server for every request, like God mode):
@@ -1143,5 +1142,3 @@ def help_hand(hand_id: int, body: HelpIn, teacher: User = Depends(require_teache
     h.status, h.reply, h.helped_by, h.helped_at = "helped", body.reply.strip(), teacher.name, datetime.now(timezone.utc)
     db.commit()
     return teacher_hands(teacher, db)
-=======
->>>>>>> Stashed changes
