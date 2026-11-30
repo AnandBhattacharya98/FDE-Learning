@@ -72,8 +72,9 @@ def teacher_emails_from_db(db: Session) -> set[str]:
 
 
 def is_teacher(db: Session, user: User, claims: dict) -> bool:
-    if claims.get("via") != "google":
-        return False
+    # Any sign-in counts (Google or email + password); only God mode still needs Google.
+    # The trade-off: a password sign-up doesn't prove someone owns the address, so invite only
+    # addresses you know, and check the name on the Teachers list once they've signed up.
     if is_admin(user, claims):
         return True
     email = user.email.lower()

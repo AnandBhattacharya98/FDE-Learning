@@ -7,7 +7,9 @@ top bar for teachers only.
 
 Checked on the server for every request, like God mode:
 
-1. The person signed in **with Google** (a password log-in is refused).
+1. The person is signed in, with Google **or** with an email and password. (God mode still needs Google.)
+   A password sign-up doesn't prove someone owns the address, so invite only addresses you know and check
+   the name on the Teachers list once they have signed up.
 2. Their email is in `TEACHER_EMAILS` on Render, **or** the admin added it in God mode's
    **Teachers** panel or another teacher invited them from the Teach page, **or** they are the admin (`ADMIN_EMAILS`).
 
@@ -48,8 +50,8 @@ New tables (`fde_teachers`, `fde_materials`, `fde_material_files`, `fde_teacher_
 - **Raised hands**: learners who pressed "I'm stuck" on a lesson, oldest first, with their note. Reply and
   mark helped; the reply shows on that lesson for the learner. The Teach link in the top bar shows how many are
   waiting (refreshed every minute). Every teacher sees every hand; teachers aren't assigned to weeks.
-- **Teachers**: invite a colleague by email; they become a teacher the next time they sign in with
-  Google. The list shows who invited whom. Only the admin can remove a teacher (God mode).
+- **Teachers**: invite a colleague by email; they become a teacher the next time they sign in
+  (Google or email and password). The list shows who invited whom. Only the admin can remove a teacher (God mode).
 
 ## Where files are kept
 

@@ -43,12 +43,12 @@ def admin(client, monkeypatch):
     return _google(uid)
 
 
-def test_only_google_teachers_get_in(client, monkeypatch, learner):
+def test_teachers_get_in_with_google_or_password(client, monkeypatch, learner):
     uid, email = _signup(client, "Would-be teacher")
     monkeypatch.setattr(get_settings(), "teacher_emails", {email})
     password = {"Authorization": f"Bearer {create_token(uid)}"}
-    assert client.get(f"{API}/teacher/overview", headers=password).status_code == 404
-    assert "teacher" not in client.get(f"{API}/me", headers=password).json()
+    assert client.get(f"{API}/teacher/overview", headers=password).status_code == 200
+    assert client.get(f"{API}/me", headers=password).json()["teacher"] is True
     assert client.get(f"{API}/teacher/overview", headers=learner[0]).status_code == 404
     assert client.get(f"{API}/teacher/overview").status_code == 401
     body = client.get(f"{API}/teacher/overview", headers=_google(uid)).json()
