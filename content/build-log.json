@@ -1253,6 +1253,33 @@
           }
         ]
       }
+    },
+    {
+      "id": "raise-hand",
+      "date": "2026-11-27",
+      "title": "Learners can raise a hand when stuck; teachers reply",
+      "pr": null,
+      "assignments": [],
+      "where": [
+        "backend/app/teacher.py (/weeks/{week}/items/{item}/hand, /teacher/hands)",
+        "backend/app/models_teacher.py (HandRaise)",
+        "frontend/src/components/RaiseHand.jsx",
+        "frontend/src/components/teacher/Hands.jsx",
+        "frontend/src/App.jsx (top-bar count)"
+      ],
+      "how": [
+        "Every lesson has an \"I'm stuck, ask a teacher\" button with an optional note; one open hand per lesson, at most 5 per learner.",
+        "Teachers get a count on the Teach link, a Raised hands tab and a line in Needs you; a reply marks it helped and shows on the lesson."
+      ],
+      "demo": {
+        "title": "Raise a hand",
+        "lines": [
+          {
+            "kind": "note",
+            "text": "Open a lesson > I'm stuck, ask a teacher > Notify a teacher. As a teacher: Teach > Raised hands > reply."
+          }
+        ]
+      }
     }
   ]
 }

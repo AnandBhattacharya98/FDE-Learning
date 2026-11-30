@@ -43,7 +43,7 @@ from .db import SessionLocal, get_db
 from .models import Submission, User
 from .models_coach import CoachQuestion
 from .models_grading import GradingRun
-from .models_teacher import (Announcement, GradeReview, Material, MaterialFile, TeacherQuiz, TeacherQuizAttempt,
+from .models_teacher import (Announcement, GradeReview, HandRaise, Material, MaterialFile, TeacherQuiz, TeacherQuizAttempt,
                              TeacherRole)
 from .security import current_user, token_claims
 
@@ -968,6 +968,7 @@ def overview(teacher: User = Depends(require_teacher), claims: dict = Depends(to
             "submissions": len(subs["submissions"]), "needs_review": subs["counts"]["needs_review"],
             "learners": len(learners), "stuck": sum(r["state"] == "stuck" for r in learners),
             "announcements": count(Announcement),
+            "hands_open": count(HandRaise, HandRaise.status == "open"),
         },
         "coach_questions": [{"who": name, "question": q.question, "week_id": q.week_id, "at": _iso(q.created_at)}
                             for q, name in asked],
@@ -1051,3 +1052,93 @@ def remove_teacher(teacher_id: int, admin: User = Depends(require_admin), db: Se
         db.delete(t)
         db.commit()
     return _teacher_rows(db)
+
+
+
+# ---------- raised hands: a learner is stuck on an item ----------
+
+MAX_OPEN_HANDS = 5  # per learner, so the teachers' list can't be flooded
+
+
+class HandIn(BaseModel):
+    note: str = Field(default="", max_length=1000)
+
+
+class HelpIn(BaseModel):
+    reply: str = Field(default="", max_length=2000)
+
+
+def _item_info(week_id: str, item_id: str) -> tuple[str, str] | None:
+    """(course number, title) of an item, e.g. ("1.3", "Frontend: what people see and touch")."""
+    week = load_weeks().get(week_id)
+    items = week.items() if week else []
+    n = next((k for k, i in enumerate(items) if i.id == item_id), None)
+    return None if n is None else (f"{week.number}.{n + 1}", items[n].title)
+
+
+def _hand_view(h: HandRaise, who: str | None = None) -> dict:
+    num, title = _item_info(h.week_id, h.item_id) or ("", h.item_id)
+    out = {"id": h.id, "week_id": h.week_id, "item_id": h.item_id, "num": num, "item_title": title,
+           "note": h.note, "status": h.status, "reply": h.reply, "helped_by": h.helped_by,
+           "created_at": _iso(h.created_at), "helped_at": _iso(h.helped_at)}
+    if who is not None:
+        out["who"] = who
+    return out
+
+
+@router.post("/weeks/{week_id}/items/{item_id}/hand", status_code=status.HTTP_201_CREATED)
+def raise_hand(week_id: str, item_id: str, body: HandIn, user: User = Depends(current_user), db: Session = Depends(get_db)):
+    if _item_info(week_id, item_id) is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Unknown item.")
+    mine = db.scalars(select(HandRaise).where(HandRaise.user_id == user.id, HandRaise.status == "open")).all()
+    same = next((h for h in mine if h.week_id == week_id and h.item_id == item_id), None)
+    if same:  # already up: keep one hand per item, update its note
+        same.note = body.note.strip() or same.note
+    elif len(mine) >= MAX_OPEN_HANDS:
+        raise HTTPException(429, "You already have 5 raised hands waiting. A teacher will get to them soon.")
+    else:
+        same = HandRaise(user_id=user.id, week_id=week_id, item_id=item_id, note=body.note.strip())
+        db.add(same)
+    db.commit()
+    return _hand_view(same)
+
+
+@router.get("/weeks/{week_id}/items/{item_id}/hand")
+def my_hand(week_id: str, item_id: str, user: User = Depends(current_user), db: Session = Depends(get_db)):
+    """The learner's latest hand on this item (open, or helped with the teacher's reply)."""
+    h = db.scalar(select(HandRaise).where(HandRaise.user_id == user.id, HandRaise.week_id == week_id,
+                                          HandRaise.item_id == item_id).order_by(HandRaise.id.desc()).limit(1))
+    return {"hand": _hand_view(h) if h else None}
+
+
+@router.delete("/weeks/{week_id}/items/{item_id}/hand")
+def lower_hand(week_id: str, item_id: str, user: User = Depends(current_user), db: Session = Depends(get_db)):
+    for h in db.scalars(select(HandRaise).where(HandRaise.user_id == user.id, HandRaise.week_id == week_id,
+                                                HandRaise.item_id == item_id, HandRaise.status == "open")).all():
+        db.delete(h)
+    db.commit()
+    return {"hand": None}
+
+
+@router.get("/teacher/hands")
+def teacher_hands(teacher: User = Depends(require_teacher), db: Session = Depends(get_db)):
+    rows = db.execute(select(HandRaise, User.name).join(User, User.id == HandRaise.user_id)
+                      .order_by(HandRaise.id.desc()).limit(200)).all()
+    open_ = [_hand_view(h, who) for h, who in rows if h.status == "open"]
+    helped = [_hand_view(h, who) for h, who in rows if h.status != "open"][:30]
+    return {"open": open_[::-1], "helped": helped}  # oldest open first: first come, first helped
+
+
+@router.get("/teacher/hands/count")
+def teacher_hands_count(teacher: User = Depends(require_teacher), db: Session = Depends(get_db)):
+    return {"open": db.scalar(select(func.count()).select_from(HandRaise).where(HandRaise.status == "open"))}
+
+
+@router.post("/teacher/hands/{hand_id}/help")
+def help_hand(hand_id: int, body: HelpIn, teacher: User = Depends(require_teacher), db: Session = Depends(get_db)):
+    h = db.get(HandRaise, hand_id)
+    if h is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Unknown hand.")
+    h.status, h.reply, h.helped_by, h.helped_at = "helped", body.reply.strip(), teacher.name, datetime.now(timezone.utc)
+    db.commit()
+    return teacher_hands(teacher, db)
