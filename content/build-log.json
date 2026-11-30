@@ -1280,6 +1280,31 @@
           }
         ]
       }
+    },
+    {
+      "id": "godmode-teacher-activity",
+      "date": "2026-11-30",
+      "title": "God mode shows what each teacher has done",
+      "pr": null,
+      "assignments": [],
+      "where": [
+        "backend/app/teacher.py (/admin/teacher-activity)",
+        "frontend/src/components/TeacherActivity.jsx",
+        "frontend/src/pages/GodMode.jsx"
+      ],
+      "how": [
+        "Groups materials, quizzes and announcements by the teacher who created them, plus their reviews and hands answered.",
+        "Admin only; each material has a link to open its file or link."
+      ],
+      "demo": {
+        "title": "See a teacher's uploads",
+        "lines": [
+          {
+            "kind": "note",
+            "text": "God mode > What teachers have done > click a teacher."
+          }
+        ]
+      }
     }
   ]
 }

@@ -7,6 +7,7 @@ import "../godmode.css";
 import Cohort from "../components/Cohort.jsx";
 import GraderPanel from "../components/GraderPanel.jsx";
 import TeachersPanel from "../components/TeachersPanel.jsx";
+import TeacherActivity from "../components/TeacherActivity.jsx";
 import "../teacher.css";
 
 // God mode. The API decides who gets in (ADMIN_EMAILS + Google sign-in); this page only
@@ -485,6 +486,8 @@ export default function GodMode() {
           <GraderPanel />
 
           <TeachersPanel />
+
+          <TeacherActivity />
 
           <section className="gm-panel">
             <div className="gm-board-head">

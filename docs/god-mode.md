@@ -86,3 +86,7 @@ site work that practises an assignment is `doing`; `done` means your own deliver
 The **Teachers** panel lists who can open teacher mode (`/teach`): emails from `TEACHER_EMAILS`
 on Render and the ones you add here. Type an address and press **Make teacher**; remove them the
 same way. You are always a teacher yourself. See `teacher-mode.md`.
+
+Below it, **What teachers have done** lists every teacher (and you), most recently active first, with
+counts of materials, quizzes, announcements, project reviews and raised hands answered. Open a teacher to see
+each upload with its week, type, size and published state, and a link to open the file or link.

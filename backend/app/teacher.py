@@ -72,8 +72,9 @@ def teacher_emails_from_db(db: Session) -> set[str]:
 
 
 def is_teacher(db: Session, user: User, claims: dict) -> bool:
-    if claims.get("via") != "google":
-        return False
+    # Any sign-in counts (Google or email + password); only God mode still needs Google.
+    # The trade-off: a password sign-up doesn't prove someone owns the address, so invite only
+    # addresses you know, and check the name on the Teachers list once they've signed up.
     if is_admin(user, claims):
         return True
     email = user.email.lower()
@@ -1142,3 +1143,53 @@ def help_hand(hand_id: int, body: HelpIn, teacher: User = Depends(require_teache
     h.status, h.reply, h.helped_by, h.helped_at = "helped", body.reply.strip(), teacher.name, datetime.now(timezone.utc)
     db.commit()
     return teacher_hands(teacher, db)
+
+
+# ---------- God mode: what each teacher has done ----------
+
+@router.get("/admin/teacher-activity")
+def teacher_activity(admin: User = Depends(require_admin), db: Session = Depends(get_db)):
+    """Per teacher (and the admin): their materials, quizzes, announcements, reviews and hands helped."""
+    staff = staff_emails(db)
+    users = {u.id: u for u in db.scalars(select(User)).all()}
+    people: dict[int, dict] = {}
+
+    def person(uid: int) -> dict:
+        u = users.get(uid)
+        return people.setdefault(uid, {"user_id": uid, "name": u.name if u else "Unknown", "email": u.email if u else "",
+                                       "materials": [], "quizzes": [], "announcements": [], "reviews": 0,
+                                       "hands_helped": 0, "last_active": None})
+
+    def seen(p: dict, at) -> None:
+        iso = _iso(at)
+        if iso and (p["last_active"] is None or iso > p["last_active"]):
+            p["last_active"] = iso
+
+    for u in users.values():  # every teacher shows, even with nothing yet
+        if u.email.lower() in staff:
+            person(u.id)
+    for m in db.scalars(select(Material).order_by(Material.id.desc())).all():
+        p = person(m.created_by)
+        p["materials"].append({**material_view(m, teacher=True), "created_at": _iso(m.created_at)})
+        seen(p, m.updated_at)
+    for q in db.scalars(select(TeacherQuiz).order_by(TeacherQuiz.id.desc())).all():
+        p = person(q.created_by)
+        p["quizzes"].append(quiz_view(q))
+        seen(p, q.updated_at)
+    for a in db.scalars(select(Announcement).order_by(Announcement.id.desc())).all():
+        p = person(a.created_by)
+        p["announcements"].append({"id": a.id, "title": a.title, "week_id": a.week_id, "created_at": _iso(a.created_at)})
+        seen(p, a.created_at)
+    for r in db.scalars(select(GradeReview)).all():
+        p = person(r.teacher_id)
+        p["reviews"] += 1
+        seen(p, r.updated_at)
+    by_name = {p["name"]: p for p in people.values()}
+    for h in db.scalars(select(HandRaise).where(HandRaise.status == "helped")).all():
+        if h.helped_by in by_name:  # hands store the helper's name, not an id
+            by_name[h.helped_by]["hands_helped"] += 1
+            seen(by_name[h.helped_by], h.helped_at)
+    for p in people.values():
+        p["quizzes"] = [{k: v for k, v in q.items() if k != "questions"} for q in p["quizzes"]]  # counts only
+    # most recently active first; teachers who haven't done anything yet last
+    return {"teachers": sorted(people.values(), key=lambda p: p["last_active"] or "", reverse=True)}

@@ -27,7 +27,7 @@ export default function TeachersPanel({ base = "/admin" }) {
     <section className="gm-panel" aria-labelledby="tp-title">
       <div className="gm-board-head">
         <h2 id="tp-title">Teachers</h2>
-        <span className="gm-meta">{canRemove ? "they sign in with Google and open /teach" : "invite a colleague: they sign in with Google and get this page. Only the admin can remove teachers."}</span>
+        <span className="gm-meta">{canRemove ? "they sign in (Google or email) and open /teach" : "invite a colleague: once they sign in (Google or email) they get this page. Only the admin can remove teachers."}</span>
       </div>
       <form onSubmit={add} style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 12 }}>
         <label htmlFor="tp-email" className="visually-hidden">Teacher's email</label>

@@ -43,12 +43,12 @@ def admin(client, monkeypatch):
     return _google(uid)
 
 
-def test_only_google_teachers_get_in(client, monkeypatch, learner):
+def test_teachers_get_in_with_google_or_password(client, monkeypatch, learner):
     uid, email = _signup(client, "Would-be teacher")
     monkeypatch.setattr(get_settings(), "teacher_emails", {email})
     password = {"Authorization": f"Bearer {create_token(uid)}"}
-    assert client.get(f"{API}/teacher/overview", headers=password).status_code == 404
-    assert "teacher" not in client.get(f"{API}/me", headers=password).json()
+    assert client.get(f"{API}/teacher/overview", headers=password).status_code == 200
+    assert client.get(f"{API}/me", headers=password).json()["teacher"] is True
     assert client.get(f"{API}/teacher/overview", headers=learner[0]).status_code == 404
     assert client.get(f"{API}/teacher/overview").status_code == 401
     body = client.get(f"{API}/teacher/overview", headers=_google(uid)).json()
@@ -324,3 +324,15 @@ def test_raise_hand_reaches_teachers_and_reply_comes_back(client, teacher, learn
     client.post(f"{API}/teacher/hands/{mine[0]['id']}/help", headers=teacher, json={"reply": "Check the allowed origins"})
     back = client.get(url, headers=h).json()["hand"]
     assert back["status"] == "helped" and back["reply"] == "Check the allowed origins" and back["helped_by"] == "Ms Teacher"
+
+
+def test_god_mode_sees_each_teachers_uploads(client, teacher, admin, learner):
+    h, _ = learner
+    client.post(f"{API}/teacher/materials", headers=teacher,
+                data={"week_id": "week-01", "title": "Kickoff deck", "url": "https://example.com/deck"})
+    assert client.get(f"{API}/admin/teacher-activity", headers=teacher).status_code == 404  # admin only
+    assert client.get(f"{API}/admin/teacher-activity", headers=h).status_code == 404
+    rows = client.get(f"{API}/admin/teacher-activity", headers=admin).json()["teachers"]
+    ms = next(r for r in rows if any(m["title"] == "Kickoff deck" for m in r["materials"]))
+    assert ms["name"] == "Ms Teacher" and ms["last_active"]
+    assert all("questions" not in q for r in rows for q in r["quizzes"])
