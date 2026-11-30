@@ -111,3 +111,19 @@ class Announcement(Base):
     created_by: Mapped[int] = mapped_column(ForeignKey("fde_users.id"))
     author_name: Mapped[str] = mapped_column(String(120), default="")
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+
+
+class HandRaise(Base):
+    """A learner pressed "I'm stuck" on a course item; teachers see it on the Teach page."""
+
+    __tablename__ = "fde_hand_raises"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("fde_users.id"), index=True)
+    week_id: Mapped[str] = mapped_column(String(40))
+    item_id: Mapped[str] = mapped_column(String(80))
+    note: Mapped[str] = mapped_column(Text, default="")
+    status: Mapped[str] = mapped_column(String(12), default="open", index=True)  # open | helped
+    reply: Mapped[str] = mapped_column(Text, default="")
+    helped_by: Mapped[str] = mapped_column(String(120), default="")
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+    helped_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
