@@ -108,8 +108,24 @@
 .tc-kv { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; font-size: 0.9rem; margin: 0; }
 .tc-kv dt { color: var(--muted); }
 .tc-kv dd { margin: 0; overflow-wrap: anywhere; }
-.tc-checks { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; font-size: 0.88rem; }
-.tc-checks li { display: flex; gap: 8px; }
+.tc-checks { list-style: none; padding: 0; margin: 0; display: grid; gap: 0; font-size: 0.9rem; }
+.tc-checks li { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; border-bottom: 1px solid var(--border); }
+.tc-checks li:last-child { border-bottom: 0; }
+.tc-checks li.fail { background: var(--bad-bg); margin: 0 -8px; padding: 8px; border-radius: var(--radius-xs); }
+.tc-check-name { font-weight: 500; }
+.tc-check-detail { display: block; overflow-wrap: anywhere; }
+.tc-mark { flex: none; width: 20px; height: 20px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+  font-size: 0.75rem; font-weight: 700; background: var(--surface-2); color: var(--muted); margin-top: 1px; }
+.tc-mark.ok { background: var(--ok-bg); color: var(--ok); }
+.tc-mark.bad { background: var(--bad); color: #fff; }
+/* Review drawer: the score first, then the learner's links */
+.tc-score { display: flex; align-items: center; gap: 16px; margin: 18px 0 12px; padding: 14px 16px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface-2); }
+.tc-score strong { font-family: var(--display); font-size: 2.4rem; font-weight: 400; line-height: 1; font-variant-numeric: tabular-nums; }
+.tc-score strong small { font-size: 1rem; color: var(--muted); }
+.tc-score.pass { border-color: var(--ok); }
+.tc-score.fail { border-color: var(--bad); }
+.tc-links { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; }
+.tc-repo-details { flex-basis: 100%; }
 .tc-feed { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
 .tc-feed li { padding: 10px 12px; border-radius: var(--radius-sm); background: var(--surface-2); font-size: 0.9rem; }
 
