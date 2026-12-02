@@ -19,13 +19,11 @@ function RepoCheck({ url }) {
     try { setR(await api(`/teacher/repo-check?url=${encodeURIComponent(url)}`)); }
     catch (e) { setR({ ok: false, problem: e.message }); } finally { setBusy(false); }
   }
+  if (!r) return <button type="button" className="btn small-btn" onClick={check} disabled={busy}>{busy ? "Checking…" : "Repo details"}</button>;
   return (
-    <div className="tc-section">
-      <h3>Repository</h3>
-      <p className="small" style={{ overflowWrap: "anywhere" }}><a href={url} target="_blank" rel="noreferrer">{url}</a></p>
-      {!r && <button className="btn small-btn" onClick={check} disabled={busy}>{busy ? "Checking…" : "Check the repo on GitHub"}</button>}
-      {r && !r.ok && <p className="notice error small">{r.problem}</p>}
-      {r?.ok && (
+    <div className="tc-repo-details">
+      {!r.ok && <p className="notice error small">{r.problem}</p>}
+      {r.ok && (
         <>
           <dl className="tc-kv">
             <dt>Visibility</dt><dd>{r.private ? "Private" : "Public"}{r.fork ? " · fork" : ""}</dd>
@@ -40,6 +38,15 @@ function RepoCheck({ url }) {
     </div>
   );
 }
+
+// Web addresses inside a check's detail become links ("GET https://… → 200").
+function Linkified({ text }) {
+  return text.split(/(https?:\/\/[^\s)]+)/).map((part, i) => (/^https?:\/\//.test(part)
+    ? <a key={i} href={part} target="_blank" rel="noreferrer">{part.replace(/^https?:\/\//, "")}</a> : part));
+}
+
+const MARK = { pass: ["✓", "ok", "Passed"], fail: ["✕", "bad", "Failed"], skip: ["–", "", "Skipped"] };
+const ORDER = { fail: 0, pass: 1, skip: 2 };
 
 function ReviewForm({ runId, autoScore, existing, onSaved }) {
   const [decision, setDecision] = useState(existing?.decision || (autoScore != null ? "approved" : "override"));
@@ -107,42 +114,68 @@ function Detail({ row, onClose, onChanged }) {
   }
 
   const run = d || row.run;
+  const done = run?.status === "done";
+  const checks = [...(run?.checks || [])].sort((x, y) => (ORDER[x.status] ?? 3) - (ORDER[y.status] ?? 3));
+  const count = (st) => checks.filter((c) => c.status === st).length;
+  const sub = d?.submission || {};
+  const links = [
+    ["Repo", row.repo_url], ["Live page", sub.page_url], ["Live API", sub.api_url], ["Recording", sub.recording_url], ["Grader run", d?.run_url],
+  ].filter(([, u]) => u);
   return (
     <Drawer label={`${row.learner}: ${row.project_title}`} onClose={onClose}>
       <span className="eyebrow">{row.project_id} · {row.project_title}</span>
-      <h2 style={{ marginTop: 10 }}>{row.learner}</h2>
-      <p className="small muted">Submitted {ago(row.submitted_at)} · <span className={`tc-pill ${STATE[row.state][1]}`}>{STATE[row.state][0]}</span></p>
-      <RepoCheck url={row.repo_url} />
+      <h2 style={{ marginTop: 10, marginBottom: 4 }}>{row.learner}</h2>
+      <p className="small muted" style={{ margin: 0 }}>Submitted {ago(row.submitted_at)} · <span className={`tc-pill ${STATE[row.state][1]}`}>{STATE[row.state][0]}</span></p>
 
-      <div className="tc-section">
-        <h3>Automatic grade</h3>
-        {!run && <p className="muted small">This project hasn't been auto-graded yet.</p>}
-        {run && (
+      <div className={`tc-score ${done ? (run.passed ? "pass" : "fail") : ""}`}>
+        {done ? (
           <>
-            <p className="small">
-              {run.status === "done" ? <><strong>{run.score}/100</strong> {run.passed ? "(passes)" : `(pass mark ${run.pass_mark})`}. </> : null}
-              {run.message}
-              {d?.run_url && <> · <a href={d.run_url} target="_blank" rel="noreferrer">grader run</a></>}
-            </p>
-            {run.checks?.length > 0 && (
-              <ul className="tc-checks">
-                {run.checks.map((c) => (
-                  <li key={c.id}><span className={`tc-pill ${c.status === "pass" ? "ok" : c.status === "fail" ? "bad" : ""}`}>{c.status}</span><span>{c.label}{c.detail ? <span className="muted"> · {c.detail}</span> : null}</span></li>
-                ))}
-              </ul>
-            )}
-            {run.review?.summary && <p className="small" style={{ marginTop: 10 }}>{run.review.summary}</p>}
-            {run.review?.criteria?.length > 0 && (
-              <ul className="tc-checks" style={{ marginTop: 6 }}>
-                {run.review.criteria.map((c) => <li key={c.id}><span className="tc-pill accent">{c.score}/{c.max}</span><span>{c.label}<span className="muted"> · {c.comment}</span></span></li>)}
-              </ul>
-            )}
+            <strong>{run.score}<small>/100</small></strong>
+            <div>
+              <span className={`tc-pill ${run.passed ? "ok" : "bad"}`}>{run.passed ? "Passes" : `Below pass mark ${run.pass_mark}`}</span>
+              {checks.length > 0 && <p className="small" style={{ margin: "6px 0 0" }}>
+                {count("pass")} of {count("pass") + count("fail")} checks passed{count("skip") ? ` · ${count("skip")} skipped` : ""}</p>}
+            </div>
           </>
-        )}
-        {err && <p className="notice error small">{err}</p>}
-        <div className="tc-actions">
-          <button className="btn small-btn" onClick={regrade} disabled={busy || (run && ACTIVE.includes(run.status))}>{run ? "Regrade" : "Grade now"}</button>
+        ) : <p className="small" style={{ margin: 0 }}>{run ? run.message : "This project hasn't been auto-graded yet."}</p>}
+      </div>
+
+      {links.length > 0 && (
+        <div className="tc-links">
+          {links.map(([label, u]) => <a key={label} className="btn small-btn" href={u} target="_blank" rel="noreferrer">{label} ↗</a>)}
+          <RepoCheck url={row.repo_url} />
         </div>
+      )}
+
+      {run && (
+        <div className="tc-section">
+          <h3>Automatic checks</h3>
+          {checks.length > 0 && (
+            <ul className="tc-checks">
+              {checks.map((c) => {
+                const [mark, tone, word] = MARK[c.status] || ["·", "", c.status];
+                return (
+                  <li key={c.id} className={c.status}>
+                    <span className={`tc-mark ${tone}`} aria-label={word} title={word}>{mark}</span>
+                    <span><span className="tc-check-name">{c.label}</span>{c.detail && <span className="muted small tc-check-detail"><Linkified text={c.detail} /></span>}</span>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+          {run.review?.summary && <p className="small" style={{ marginTop: 10 }}>{run.review.summary}</p>}
+          {run.review?.criteria?.length > 0 && (
+            <ul className="tc-checks" style={{ marginTop: 6 }}>
+              {run.review.criteria.map((c) => <li key={c.id}><span className="tc-pill accent">{c.score}/{c.max}</span><span>{c.label}<span className="muted"> · {c.comment}</span></span></li>)}
+            </ul>
+          )}
+          {done && !run.review && <p className="small muted" style={{ marginTop: 10 }}>Claude's code review is switched off, so this score comes from the checks above only.</p>}
+          {!done && run.message && checks.length > 0 && <p className="small muted" style={{ marginTop: 10 }}>{run.message}</p>}
+        </div>
+      )}
+      {err && <p className="notice error small">{err}</p>}
+      <div className="tc-actions">
+        <button className="btn small-btn" onClick={regrade} disabled={busy || (run && ACTIVE.includes(run.status))}>{run ? "Regrade" : "Grade now"}</button>
       </div>
 
       {runId && (run?.status === "done" || run?.status === "error" || run?.status === "not_configured") && (
