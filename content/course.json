@@ -18,17 +18,17 @@
     },
     {
       "number": 3,
-      "id": null,
-      "title": "Telephony agent",
-      "focus": "How LLMs work, using Claude Code well, MCP, tools and RAG, the campaign call lifecycle, SIP and telephony",
-      "build": "P3: a post-call webhook from P2 to P1"
+      "id": "week-03",
+      "title": "In-app agent: the RevRag SDK",
+      "focus": "How the SDK works, integrating it on web and mobile, and debugging a client integration",
+      "build": "P4: a dummy app with the RevRag SDK"
     },
     {
       "number": 4,
       "id": null,
-      "title": "In-app agent",
-      "focus": "The RevRag SDK docs, common client issues, debugging with the RevRag MCP, A/B experiments",
-      "build": "P4: a dummy app with the RevRag SDK"
+      "title": "Telephony agent",
+      "focus": "How LLMs work, using Claude Code well, MCP, tools and RAG, the campaign call lifecycle, SIP and telephony",
+      "build": "P3: a post-call webhook from P2 to P1"
     },
     {
       "number": 5,

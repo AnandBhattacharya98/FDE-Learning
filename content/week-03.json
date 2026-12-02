@@ -1,0 +1,1151 @@
+{
+  "id": "week-03",
+  "number": 3,
+  "title": "In-app agent: the RevRag SDK",
+  "goal": "Integrate the RevRag SDK into a client app, prove each part works, and debug it methodically when it doesn't.",
+  "due": "Sunday of week 3",
+  "kickoff": "1-hour kickoff at the start of week 3",
+  "learn": [
+    "How the SDK loads settings, shows the agent, reads the screen and runs actions",
+    "The integration steps on React, Next.js, Android, React Native, Flutter and Angular",
+    "A debugging method: first failed step, one change, retest with a clear pass condition",
+    "Where to find the evidence in the browser, the device logs and the RevRag platform"
+  ],
+  "pass_percent": 80,
+  "modules": [
+    {
+      "id": "start",
+      "title": "Start here",
+      "summary": "What this week covers and how it's assessed.",
+      "items": [
+        {
+          "id": "overview",
+          "type": "overview",
+          "title": "Week overview"
+        }
+      ]
+    },
+    {
+      "id": "m1",
+      "title": "How the SDK works",
+      "summary": "What the SDK does, the two versions, where to look in the platform, and who fixes what.",
+      "items": [
+        {
+          "id": "lesson-sdk-flow",
+          "type": "lesson",
+          "title": "The SDK connects the app to the agent",
+          "ref": "sdk-flow"
+        },
+        {
+          "id": "lesson-versions",
+          "type": "lesson",
+          "title": "SDK version vs appVersion",
+          "ref": "versions"
+        },
+        {
+          "id": "lesson-platform-map",
+          "type": "lesson",
+          "title": "Where to look in the platform",
+          "ref": "platform-map"
+        },
+        {
+          "id": "lesson-owners",
+          "type": "lesson",
+          "title": "Who resolves each issue",
+          "ref": "owners"
+        },
+        {
+          "id": "reading-m1-1",
+          "type": "reading",
+          "title": "Read: the SDK guides",
+          "ref": "SDK guides"
+        },
+        {
+          "id": "practice-m1",
+          "type": "practice",
+          "title": "Practice quiz",
+          "refs": [
+            "w3q01",
+            "w3q02",
+            "w3q03",
+            "w3q04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m2",
+      "title": "Integrating the SDK",
+      "summary": "The five integration steps on web, mobile and WebView.",
+      "items": [
+        {
+          "id": "lesson-integration-steps",
+          "type": "lesson",
+          "title": "The integration process",
+          "ref": "integration-steps"
+        },
+        {
+          "id": "lesson-react-setup",
+          "type": "lesson",
+          "title": "React and Next.js setup",
+          "ref": "react-setup"
+        },
+        {
+          "id": "lesson-routes",
+          "type": "lesson",
+          "title": "Web routes and call drops",
+          "ref": "routes-visibility"
+        },
+        {
+          "id": "lesson-mobile-setup",
+          "type": "lesson",
+          "title": "Android, React Native, Flutter, Angular, iOS",
+          "ref": "mobile-setup"
+        },
+        {
+          "id": "lesson-webview",
+          "type": "lesson",
+          "title": "WebView apps",
+          "ref": "webview"
+        },
+        {
+          "id": "practice-m2",
+          "type": "practice",
+          "title": "Practice quiz",
+          "refs": [
+            "w3q05",
+            "w3q06",
+            "w3q07",
+            "w3q08"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m3",
+      "title": "Debugging an integration",
+      "summary": "The method, browser tools, diagnostics, mobile logs and network errors.",
+      "items": [
+        {
+          "id": "lesson-debug-method",
+          "type": "lesson",
+          "title": "Start at the first failed step",
+          "ref": "debug-method"
+        },
+        {
+          "id": "lesson-browser-tools",
+          "type": "lesson",
+          "title": "Console, Network and storage",
+          "ref": "browser-tools"
+        },
+        {
+          "id": "lesson-diagnostics",
+          "type": "lesson",
+          "title": "Web diagnostics V1 to V10",
+          "ref": "diagnostics"
+        },
+        {
+          "id": "lesson-mobile-logs",
+          "type": "lesson",
+          "title": "Mobile logs",
+          "ref": "mobile-logs"
+        },
+        {
+          "id": "lesson-network-errors",
+          "type": "lesson",
+          "title": "Network errors",
+          "ref": "network-errors"
+        },
+        {
+          "id": "reading-m3-1",
+          "type": "reading",
+          "title": "Read: debugging references",
+          "ref": "Debugging"
+        },
+        {
+          "id": "practice-m3",
+          "type": "practice",
+          "title": "Practice quiz",
+          "refs": [
+            "w3q09",
+            "w3q10",
+            "w3q11",
+            "w3q12"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m4",
+      "title": "Screens, actions and data",
+      "summary": "UI trees, platform evidence, actions, voice and masking.",
+      "items": [
+        {
+          "id": "lesson-ui-tree",
+          "type": "lesson",
+          "title": "What the UI tree captures",
+          "ref": "ui-tree"
+        },
+        {
+          "id": "lesson-platform-evidence",
+          "type": "lesson",
+          "title": "Events and calls in the platform",
+          "ref": "platform-evidence"
+        },
+        {
+          "id": "lesson-action-intelligence",
+          "type": "lesson",
+          "title": "Action Intelligence and screen tools",
+          "ref": "action-intelligence"
+        },
+        {
+          "id": "lesson-action-results",
+          "type": "lesson",
+          "title": "Reading an action result",
+          "ref": "action-results"
+        },
+        {
+          "id": "lesson-voice-check",
+          "type": "lesson",
+          "title": "When voice does not work",
+          "ref": "voice-check"
+        },
+        {
+          "id": "lesson-masking",
+          "type": "lesson",
+          "title": "Sensitive data and masking",
+          "ref": "masking"
+        },
+        {
+          "id": "reading-m4-1",
+          "type": "reading",
+          "title": "Read: the RevRag platform",
+          "ref": "Platform"
+        },
+        {
+          "id": "practice-m4",
+          "type": "practice",
+          "title": "Practice quiz",
+          "refs": [
+            "w3q13",
+            "w3q14",
+            "w3q15",
+            "w3q16"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m5",
+      "title": "Closing the loop",
+      "summary": "Sign-off, support tickets, worked cases and escalation.",
+      "items": [
+        {
+          "id": "lesson-checklist",
+          "type": "lesson",
+          "title": "The final verification checklist",
+          "ref": "checklist"
+        },
+        {
+          "id": "lesson-support-ticket",
+          "type": "lesson",
+          "title": "A reusable support ticket",
+          "ref": "support-ticket"
+        },
+        {
+          "id": "lesson-worked-cases",
+          "type": "lesson",
+          "title": "Two worked cases",
+          "ref": "worked-cases"
+        },
+        {
+          "id": "lesson-escalation",
+          "type": "lesson",
+          "title": "When it still needs engineering",
+          "ref": "escalation"
+        },
+        {
+          "id": "practice-m5",
+          "type": "practice",
+          "title": "Practice quiz",
+          "refs": [
+            "w3q17",
+            "w3q18"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "assessment",
+      "title": "Assessment",
+      "summary": "The graded quiz, your SDK app, and a voice check.",
+      "items": [
+        {
+          "id": "graded-quiz",
+          "type": "quiz",
+          "title": "Graded quiz",
+          "refs": [
+            "w3g01",
+            "w3g02",
+            "w3g03",
+            "w3g04",
+            "w3g05",
+            "w3g06",
+            "w3g07",
+            "w3g08",
+            "w3g09",
+            "w3g10",
+            "w3g11",
+            "w3g12"
+          ]
+        },
+        {
+          "id": "project-p4",
+          "type": "project",
+          "title": "Assignment: P4, a dummy app with the RevRag SDK",
+          "ref": "P4"
+        },
+        {
+          "id": "voice-quiz",
+          "type": "voice",
+          "title": "Voice quiz",
+          "refs": [
+            "w3v1",
+            "w3v2",
+            "w3v3"
+          ]
+        }
+      ]
+    }
+  ],
+  "concepts": [
+    {
+      "id": "sdk-flow",
+      "part": "How the SDK works",
+      "title": "The SDK connects the client's app to the RevRag agent",
+      "summary": "It loads settings, shows the agent, reads the screen and runs actions. Each of those is checked separately.",
+      "body": [
+        "Loads settings: the app sends its key and app version, and the SDK downloads that build's configuration.",
+        "Shows the agent: the user opens the widget and starts a conversation.",
+        "Reads the screen: when enabled, the SDK describes the visible controls as a UI tree, a structured list of buttons, fields and labels.",
+        "Runs an action: the agent asks for one (tap, type, scroll), the SDK runs it and reports the result.",
+        "An integration only succeeds when the expected action works in the real app. A working conversation alone does not prove that screen reading or actions work."
+      ]
+    },
+    {
+      "id": "versions",
+      "part": "How the SDK works",
+      "title": "Two different versions: the SDK version and the appVersion",
+      "summary": "The SDK version is the installed RevRag package. The appVersion is the client's app build, and it picks the configuration.",
+      "body": [
+        "SDK version: the RevRag package installed in the client's app, for example React 2.0.0 or Android 2.0.0. Always follow the guide for that exact version on docs.revrag.ai.",
+        "appVersion: the client's own build number, sent to RevRag at startup. The platform uses it to choose which widget and action settings that build gets.",
+        "In the agent header, the version selector picks which appVersion you are looking at. It can auto-select the newest build, which may not be the one the client is testing.",
+        "A version fork only affects that exact build, and a fork with its own workflow stops inheriting edits made to Default.",
+        "Never mix snippets from different SDK versions. React 1.4.4, for example, has no appVersion and no diagnostics."
+      ]
+    },
+    {
+      "id": "platform-map",
+      "part": "How the SDK works",
+      "title": "Where to look in the RevRag platform",
+      "summary": "Open the right workspace and in-app agent first. Fresh evidence from the client's test beats an old Connected badge.",
+      "body": [
+        "Deployment: the SDK key and whether the SDK has connected. A Connected badge is a starting signal, not proof that identity, capture, audio or actions work.",
+        "Widget config and Action config: what the widget looks like, and what the agent may see and do, per appVersion.",
+        "SDKs / Docs, then Event Activity: every event the SDK sent, filterable by agent and app user ID.",
+        "Call & in-app history (workspace sidebar): each call with its status, disconnection reason and transcript.",
+        "Agent, Workflow, a screen, then UI Tree: the latest captures for that screen. Agent, Journeys: whether any screens were reported at all."
+      ]
+    },
+    {
+      "id": "owners",
+      "part": "How the SDK works",
+      "title": "Who resolves each type of issue",
+      "summary": "Use the first failing check to decide who owns the fix and what happens next.",
+      "body": [
+        "The FDE handles routine diagnosis, filters the evidence and makes supported configuration changes they are authorised to make.",
+        "The client's engineers own their app's code: where the SDK is mounted, routes, labels and permissions.",
+        "RevRag engineering gets reproducible defects, for example: initialisation fails with a verified key and version, a valid upload never appears in the platform, or an action reports success while the app did not change.",
+        "Before escalating, rule out the basics: an old event, the wrong app version, a disabled control or a route that hides the widget.",
+        "Keep the client informed of the next step at every stage."
+      ]
+    },
+    {
+      "id": "integration-steps",
+      "part": "Integrating the SDK",
+      "title": "The integration process in five steps",
+      "summary": "Install, initialise, attach to the app, identify the user, connect navigation. Use the matching SDK guide for the exact code.",
+      "body": [
+        "Install: add the SDK, its required dependencies and, on the web, its stylesheet.",
+        "Initialise: once, at app startup, with the right key, environment and appVersion.",
+        "Attach to the app: mount the provider (web, React Native) or native wrapper in a place that stays for the whole session.",
+        "Identify the user: after initialisation and login, send a stable test-user ID (USER_DATA with app_user_id).",
+        "Connect navigation: tell the SDK about every screen change, and finish the microphone permission setup.",
+        "Before the client starts, record in the ticket: which SDK and version, which agent and environment, the appVersion, the screens the user will visit, and the exact change that proves it worked."
+      ]
+    },
+    {
+      "id": "react-setup",
+      "part": "Integrating the SDK",
+      "title": "React and Next.js: initialise once, one provider, then identify",
+      "summary": "useInitialize at the app root, one EmbedProvider inside the router, USER_DATA after login, EmbedLogout at sign-out.",
+      "body": [
+        "Install @revrag-ai/embed-react and import its style.css once. A missing stylesheet can make the button look broken.",
+        "Call useInitialize(API_KEY, { appVersion }) in a component that never unmounts. It runs once per key and has a 5-second timeout; a failed start does not retry until a reload or remount. Pass = isInitialized true and error null.",
+        "Wrap the app in exactly one EmbedProvider inside the router, outside individual pages, and pass currentPath. Two providers make two widgets; EmbedProvider already renders its own button.",
+        "After login, send embedEvent USER_DATA with a stable app_user_id. At sign-out call EmbedLogout() and identify the next user after their login.",
+        "Next.js App Router: put the provider in a 'use client' wrapper (e.g. app/revrag-root.tsx) rendered by app/layout.tsx, using usePathname. Pages Router: pages/_app.tsx with router.pathname."
+      ]
+    },
+    {
+      "id": "routes-visibility",
+      "part": "Integrating the SDK",
+      "title": "Web routes: why a call drops when the widget hides",
+      "summary": "On the web, any time the widget hides, the live call ends. Test the client's exact paths.",
+      "body": [
+        "React path rules match exactly and are case-sensitive. /orders/:id is a pattern, not a real path; the browser has /orders/42.",
+        "Use includeScreens with matchMode startsWith to allow a whole section, such as everything under /orders.",
+        "A route exclusion or an entrance delay hides the widget, and hiding ends the call. For a journey that must keep the call, use a continuous group without delays.",
+        "Define the visibility settings at module scope (outside components) so re-renders don't reapply delays.",
+        "The 'no EmbedProvider mounted' warning can also mean the widget is hidden on this route, not that the provider is missing."
+      ]
+    },
+    {
+      "id": "mobile-setup",
+      "part": "Integrating the SDK",
+      "title": "Mobile and Angular: the same steps, different files",
+      "summary": "Each platform has its own setup. Never copy React component names into a native app.",
+      "body": [
+        "Android 2.0: Gradle dependency ai.revrag:embed-android:2.0.0 (Kotlin 2.0+, JDK 17, minSdk 24), INTERNET and RECORD_AUDIO in the manifest, EmbedSDK.initialize once in Application.onCreate, then attachOverlay after setContentView (onResume is a good place).",
+        "React Native 1.3.0: install all the native peers, run pod install and do a full rebuild (a Metro reload is not enough). EmbedProvider wraps NavigationContainer and both share the same navigationRef.",
+        "Flutter 0.4.1: embedInitialize before runApp, wrap the app in EmbedWidget, and register EmbedNavigatorObserver. iOS also needs the microphone usage key and the Podfile microphone flag.",
+        "Angular 2.0 (Angular 16+): add widget.css in angular.json and restart ng serve, add provideAnimations(), and mount one revrag-embed-provider in the root component. Watch error$: a resolved initialize() can still mean failure.",
+        "iOS native: confirm the package is actually available to the client before committing to it; the docs disagree on availability."
+      ]
+    },
+    {
+      "id": "webview",
+      "part": "Integrating the SDK",
+      "title": "WebView apps: find which layer is failing",
+      "summary": "First work out whether the SDK runs in the native app or inside the website the WebView loads.",
+      "body": [
+        "A native SDK around a WebView does not read the webpage inside it. It sees the native screen, not the page's buttons.",
+        "If the web SDK runs inside the loaded page, open the same HTTPS page in the phone's normal browser first. If it works there, the problem is the WebView.",
+        "Then check the app's microphone permission (manifest or Info.plist) and the WebView's permission callback for that trusted origin, and rebuild after native changes.",
+        "Grant only microphone access, only to trusted HTTPS origins, after the user consents. Never use wildcard origins or turn off certificate checks as a fix."
+      ]
+    },
+    {
+      "id": "debug-method",
+      "part": "Debugging an integration",
+      "title": "Start at the first failed step",
+      "summary": "Repeat the client's exact test, find the first check that fails, change one thing, then retest.",
+      "body": [
+        "Work in order: does it initialise, does the widget show, is the user identified, are screens reported, does the tree have the control, does the action work, is audio two-way?",
+        "Fix the first failure only. Later checks often fail because of the earlier one.",
+        "Change one thing at a time, then repeat the same test on the same device and route.",
+        "Every fix needs a retest with an observable pass condition, such as 'the Plan screen opens and the next tree reports Plan'.",
+        "Use placeholders for keys and test users. Never ask for a key in a public screenshot or shared chat."
+      ]
+    },
+    {
+      "id": "browser-tools",
+      "part": "Debugging an integration",
+      "title": "Browser DevTools: Console, Network and storage",
+      "summary": "Turn on SDK logs, reproduce once, then read the three key requests and the stored data.",
+      "body": [
+        "Console: run window.__revragDebug = true, filter by RevRag and turn on verbose messages. The flag resets on reload, so for startup logs the developer sets it in code before initialisation.",
+        "Network: filter embedded-agent and look at three requests: initialize (key and app_version), the token request (app_user_id, call type, app_version) and the ui-graph upload.",
+        "A ui-graph upload only counts when its reply has event_rows_written, flow_nodes_appended or flow_edges_appended (zero is fine). HTTP 200 with HTML is not a valid acknowledgment.",
+        "Application tab: the client app's local storage and IndexedDB show config, identity and cached screens. A healthy local cache proves capture on the device, not delivery to RevRag.",
+        "Save the first useful error, its time and the result, with keys and personal values redacted."
+      ]
+    },
+    {
+      "id": "diagnostics",
+      "part": "Debugging an integration",
+      "title": "Web diagnostics: verifyIntegration V1 to V10",
+      "summary": "React 2.0 and Angular 2.0 ship a built-in check. A skipped check has not proved anything.",
+      "body": [
+        "Import verifyIntegration from @revrag-ai/embed-react/diagnostics (embed-angular for Angular) and run it in development code after login and two visited routes. It is a module import, not a Console command.",
+        "V1 to V5 cover startup and identity. V2 reads the stored result, so a storage problem can look like a key problem.",
+        "V6 to V10 cover routes and data: V7 sends a real diagnostic event, V9 skips if no masked field exists, V10 checks the backend but not the call server or audio.",
+        "result.ok does not turn skipped checks into proof. offline: true skips the network checks entirely.",
+        "Diagnostics don't replace a real voice call and a real action test."
+      ]
+    },
+    {
+      "id": "mobile-logs",
+      "part": "Debugging an integration",
+      "title": "Mobile logs: Logcat, Metro and Xcode",
+      "summary": "Reproduce on a debug build. Release builds hide SDK logs.",
+      "body": [
+        "Android: Logcat filtered to RevragEmbed. [Init] shows the handshake and config, [Screen] the screen names the SDK sees, [Visibility] why the widget is shown or hidden.",
+        "Android widget missing? Check in order: widgetConfig is not null, the exact case-sensitive screen name, exclusions, the mount after setContentView, then the configured delay.",
+        "React Native: Metro, Logcat or Xcode filtered to Embed. [Embed Snapshot] SENT screen=... proves a capture was sent, not that the agent acted on it.",
+        "Flutter: turn on EmbedWidget(debug: true) and read the flutter run console; check the init onResult first.",
+        "A startCall() that returns true is not proof of a call. Check the conversation-started event and two-way audio."
+      ]
+    },
+    {
+      "id": "network-errors",
+      "part": "Debugging an integration",
+      "title": "Network errors: read the response before choosing a fix",
+      "summary": "The failed endpoint and its error body decide the next instruction to the client.",
+      "body": [
+        "401 or 403: authentication, permission or allowed-origin policy. Don't automatically generate a new key.",
+        "404: often the wrong environment or path.",
+        "429: too many requests. Honour Retry-After and find out why requests repeat.",
+        "CORS or CSP errors: find the blocked host and ask the client's network owner for that specific rule. Never suggest disabling CSP or browser security.",
+        "A key from another environment can return no widget without any error, so always confirm the environment."
+      ]
+    },
+    {
+      "id": "ui-tree",
+      "part": "Screens, actions and data",
+      "title": "What the UI tree captures",
+      "summary": "A UI tree lists the screen's controls and their current state. CAPTURED holds a tree; VISITED only records navigation.",
+      "body": [
+        "Each control has an ID, a role (button, tab, field), a label, and state: visible, editable, tappable, disabled, checked.",
+        "It also has its supported actions (such as tap), its parent, and sensitive values masked.",
+        "In the platform: Agent, Workflow, select a screen, then UI Tree. Open a recent CAPTURED event for your test user and app version.",
+        "That list shows the latest 20 events and mixes users, so use Event Activity to filter by exact app user ID.",
+        "Pass: the control the agent needs appears in a fresh capture with the right label, state and action. Live snapshots can be trimmed, so check the controls that matter rather than every decorative one."
+      ]
+    },
+    {
+      "id": "platform-evidence",
+      "part": "Screens, actions and data",
+      "title": "Proving it in the platform: events and calls",
+      "summary": "Event Activity shows what the SDK sent; Call & in-app history shows what happened on the call.",
+      "body": [
+        "Event Activity (SDKs / Docs): set the date range to cover the test time and timezone, then filter by agent and exact App user ID, and refresh after testing.",
+        "user_data proves identity arrived. For capture, filter event type ui_capture and read screen_captured's full data. Check Other Data for app_version and SDK details.",
+        "Call & in-app history: match agent and time, and loosen filters that hide short or failed calls. Record the Call ID, status and disconnection reason.",
+        "The call's Data tab is call analysis, not a trace of SDK actions. For action results you need the client's logs.",
+        "If Journeys shows no screens, confirm agent, environment and appVersion, log in, open two screens, then check capture and upload. Never add workflow nodes by hand to fake it."
+      ]
+    },
+    {
+      "id": "action-intelligence",
+      "part": "Screens, actions and data",
+      "title": "Action Intelligence and the screen tools",
+      "summary": "Action config turns on what the agent can see and do. The agent also needs the screen tools.",
+      "body": [
+        "Agent, Action config, Features: Action Intelligence is the master switch for seeing and operating the app. Voice can work with it off.",
+        "Data capture allows capture where the SDK supports it, Local cache stores screens on the device, Cache sync uploads that cache.",
+        "Read each switch's 'Used by' badges: a struck-through SDK ignores that setting. Changes apply on the device's next initialisation.",
+        "Agent, Tools, Add: Perform UI Action lets the agent tap, type or scroll; Recall Screen Context lets it use earlier captures.",
+        "A listed tool is not proof it works at runtime. Only a real action in the real app proves that."
+      ]
+    },
+    {
+      "id": "action-results",
+      "part": "Screens, actions and data",
+      "title": "Reading an action result",
+      "summary": "Match the action by mission ID and step, then compare the result with what the app actually shows.",
+      "body": [
+        "With debug logs on, filter [RevRag wire]. mission_status reports started, step_started, step_completed, succeeded, failed or cancelled.",
+        "verification_result has success, evidence and failure_reason for one step.",
+        "'published' only means the message was accepted for delivery. The message itself can still report a failure.",
+        "A real test: the tree shows the Plan control, the agent targets it, the app visibly opens Plan, and the logs say succeeded and success true.",
+        "Common failure reasons: target_not_found (give the control a meaningful label), ambiguous_target (make labels distinct), target_disabled (check the app's prerequisites), wait_timeout. If the result says success but the app didn't change, capture both and escalate."
+      ]
+    },
+    {
+      "id": "voice-check",
+      "part": "Screens, actions and data",
+      "title": "When voice does not work",
+      "summary": "Test on the client's actual app and device, and prove audio both ways.",
+      "body": [
+        "Web: the microphone needs HTTPS or localhost. Inside an iframe, the host page must allow the microphone.",
+        "Check the client's network and CSP rules against the HTTPS and WSS endpoints in the SDK guide, without disabling protections.",
+        "Check microphone permission at the browser and OS level, and whether another app is holding the microphone.",
+        "Mobile: finish the platform's permission and native setup, and test on a physical device.",
+        "A live call with both sides audible is the evidence. A green backend diagnostic is not an audio test."
+      ]
+    },
+    {
+      "id": "masking",
+      "part": "Screens, actions and data",
+      "title": "Sensitive data and masking differ by SDK",
+      "summary": "A hidden widget can still capture. Use each SDK's explicit masking and sensitive-screen controls.",
+      "body": [
+        "UI tree capture and screenshots are separate features with separate checks. The web SDK doesn't send screenshots at all.",
+        "The web SDK has no automatic personal-data detection: mark sensitive fields (data-revrag-mask in React) and inspect the real capture.",
+        "React Native: secureTextEntry for passwords and OTPs; a nativeID starting embed-redact masks other values. Excluded screens can still be cached, so test live and cached captures separately.",
+        "Flutter: only disabledRoutes stops capture and reading of a sensitive screen. Hiding the button is not the same.",
+        "Keep sensitive values out of URLs, and test that logout clears the previous user's cached screens."
+      ]
+    },
+    {
+      "id": "checklist",
+      "part": "Closing the loop",
+      "title": "The final SDK verification checklist",
+      "summary": "Mark each check Pass or Fail with evidence. A Connected badge or green diagnostic alone isn't sign-off.",
+      "body": [
+        "Record the client's stack, SDK version, appVersion, environment, test user, time and app build.",
+        "Check, on the client's real devices or browsers: initialisation, one widget, identity, screens reported, required controls in the tree, an action that works, two-way audio, masking and logout.",
+        "Mark a check not applicable only when it is outside the agreed scope, such as screenshots on web.",
+        "Repeat the original failing test and one neighbouring screen.",
+        "Finally, have the client repeat the whole journey themselves."
+      ]
+    },
+    {
+      "id": "support-ticket",
+      "part": "Closing the loop",
+      "title": "A support ticket another engineer can act on",
+      "summary": "Fill it while reproducing the first failing step, so nobody has to repeat the discovery call.",
+      "body": [
+        "SDK version and appVersion; device, OS and browser; agent and environment; test user ID and test time with timezone.",
+        "Steps to reproduce, expected result and actual result, and the first failed check with its exact error.",
+        "Call ID, mission ID, screen and target ID, when they exist.",
+        "What you changed and what the retest showed, plus the owner and the next update.",
+        "Attach the matching evidence (init or upload response, the tree node, the action result, before and after images) with keys, tokens and personal data removed."
+      ]
+    },
+    {
+      "id": "worked-cases",
+      "part": "Closing the loop",
+      "title": "Two worked cases",
+      "summary": "Practise the method: look, find the cause, instruct the client, prove the fix.",
+      "body": [
+        "'No provider' warning (React 2.0, after moving to /plan): the console shows initialisation succeeded, but the only allowed path is /home, so the widget hides on /plan. Tell the client: 'The provider exists. The route rule is hiding the widget.' Add /plan to the journey and keep one provider. Prove it: call on Home, open Plan, the widget and call stay.",
+        "Voice works, tree is empty: confirm agent, user, appVersion and time in Event Activity. Inspect a fresh snapshot and the localCache and cacheSync settings. On web, check the ui-graph response has a valid acknowledgment. Fix the first failure; escalate a valid upload that never shows up.",
+        "Voice success proves audio only. Capture and actions each need their own evidence.",
+        "Don't reinstall packages or generate new keys before you have looked at the actual failed condition."
+      ]
+    },
+    {
+      "id": "escalation",
+      "part": "Closing the loop",
+      "title": "When the issue still needs engineering",
+      "summary": "Send a reproducible issue and keep the client informed. Every instruction ends with a retest.",
+      "body": [
+        "State what works, what fails and the first failing check.",
+        "Include versions, device, exact steps, time and the expected result.",
+        "Attach sanitised logs, the screen and tree details, and before and after images.",
+        "Close only after you repeat the original action with the client and save the result.",
+        "Example client message: 'Initialization works, but the Plan button is missing from the captured tree. Please check its accessibility label and role. We'll repeat the same action after the change.'"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "group": "SDK guides",
+      "items": [
+        {
+          "title": "React SDK integration guide",
+          "url": "https://docs.revrag.ai/embed/integration/react",
+          "note": "Initialise, provider, identity, routes, diagnostics. Pick the version the client has installed."
+        },
+        {
+          "title": "Android SDK integration guide",
+          "url": "https://docs.revrag.ai/embed/integration/android",
+          "note": "Gradle, manifest, Application.onCreate, attachOverlay."
+        },
+        {
+          "title": "React Native SDK integration guide",
+          "url": "https://docs.revrag.ai/embed/integration/react-native",
+          "note": "Native peers, provider and navigationRef."
+        },
+        {
+          "title": "Flutter SDK integration guide",
+          "url": "https://docs.revrag.ai/embed/integration/flutter",
+          "note": "embedInitialize, EmbedWidget, route observer."
+        }
+      ]
+    },
+    {
+      "group": "Debugging",
+      "items": [
+        {
+          "title": "RevRag SDK FDE runbook (Keynote)",
+          "url": null,
+          "note": "Internal: the full runbook this week is built from, with screenshots of each platform screen."
+        },
+        {
+          "title": "React guide: diagnostics and debug logging",
+          "url": "https://docs.revrag.ai/embed/integration/react",
+          "note": "verifyIntegration, window.__revragDebug and the wire log."
+        }
+      ]
+    },
+    {
+      "group": "Platform",
+      "items": [
+        {
+          "title": "RevRag platform",
+          "url": "https://app.revrag.ai",
+          "note": "Deployment, Widget config, Action config, Event Activity, Call & in-app history, Workflow UI Tree."
+        }
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "P4",
+      "title": "A dummy app with the RevRag SDK",
+      "summary": "Integrate the RevRag SDK into a small app of your own, then prove each part works with the runbook's checks.",
+      "steps": [
+        "Build or reuse a small app with at least three screens (for example Home, Plan and Account). React or Next.js is easiest.",
+        "Install the SDK and initialise it once at the app root with your test key and an appVersion. Mount exactly one provider and connect navigation.",
+        "After login, send USER_DATA with a stable test user ID. Call EmbedLogout at sign-out.",
+        "Check the platform: your user in Event Activity, a fresh CAPTURED tree for each screen, and a call in Call & in-app history.",
+        "Turn on Action Intelligence and Perform UI Action, then ask the agent to open the Plan screen. Prove it with the action result and the screen changing.",
+        "Fill in the final verification checklist with Pass or Fail and evidence for each item."
+      ],
+      "done_when": "The agent appears on your chosen screens, you can hold a conversation with it inside the app, and one agent action visibly works.",
+      "submit": [
+        {
+          "id": "repo_url",
+          "label": "GitHub repo link",
+          "kind": "url"
+        },
+        {
+          "id": "recording_url",
+          "label": "Link to a screen recording: a conversation plus one working action",
+          "kind": "url"
+        },
+        {
+          "id": "notes",
+          "label": "Your verification checklist: each check, Pass or Fail, and the evidence",
+          "kind": "text"
+        }
+      ],
+      "warning": "Use a test key and a test user ID. Keep keys out of the repo and redact them from screenshots."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "w3q01",
+      "concept": "sdk-flow",
+      "question": "When does an SDK integration count as successful?",
+      "options": [
+        "When the Deployment page shows Connected",
+        "When the user can hold a voice conversation",
+        "When the expected action works in the real app",
+        "When the SDK initialises without an error"
+      ],
+      "answer": 2,
+      "explanation": "Voice, capture and actions each have their own checks. Only a working action in the real app proves the whole chain."
+    },
+    {
+      "id": "w3q02",
+      "concept": "versions",
+      "question": "A client says 'we're on version 3.2'. What should you ask next?",
+      "options": [
+        "Nothing, that's enough",
+        "Is that the RevRag SDK version or your app's build version (appVersion)?",
+        "Which browser they use",
+        "Whether they have a Connected badge"
+      ],
+      "answer": 1,
+      "explanation": "The SDK version picks which guide to follow; the appVersion picks which configuration the platform sends. They are different values."
+    },
+    {
+      "id": "w3q03",
+      "concept": "platform-map",
+      "question": "Where do you filter SDK events by the exact app user ID?",
+      "options": [
+        "Deployment",
+        "Widget config",
+        "SDKs / Docs, then Event Activity",
+        "The agent's prompt"
+      ],
+      "answer": 2,
+      "explanation": "Event Activity lists every event the SDK sent and can be filtered by agent and App user ID."
+    },
+    {
+      "id": "w3q04",
+      "concept": "owners",
+      "question": "Which of these should go to RevRag engineering?",
+      "options": [
+        "An old event from last week",
+        "The widget is hidden by a route rule",
+        "An action reports success but the app state did not change",
+        "The client tested the wrong app version"
+      ],
+      "answer": 2,
+      "explanation": "A success result that contradicts the app is a reproducible defect. The others are basic checks the FDE resolves first."
+    },
+    {
+      "id": "w3q05",
+      "concept": "react-setup",
+      "question": "In React 2.0, where should useInitialize run?",
+      "options": [
+        "Inside each page that shows the widget",
+        "In a component that stays mounted for the whole session",
+        "Only after the user logs in",
+        "In a button's click handler"
+      ],
+      "answer": 1,
+      "explanation": "It runs once per key and won't retry on a normal render, so it belongs in a persistent root component."
+    },
+    {
+      "id": "w3q06",
+      "concept": "react-setup",
+      "question": "The app shows two RevRag widgets. What is the most likely cause?",
+      "options": [
+        "Two EmbedProviders are mounted",
+        "The stylesheet is missing",
+        "The appVersion is wrong",
+        "Microphone permission was denied"
+      ],
+      "answer": 0,
+      "explanation": "Each EmbedProvider renders its own button. Keep exactly one in a persistent layout inside the router."
+    },
+    {
+      "id": "w3q07",
+      "concept": "routes-visibility",
+      "question": "On the web, a call ends as soon as the user opens /plan. Why?",
+      "options": [
+        "The token expired",
+        "The widget hides on /plan, and hiding the widget ends the call",
+        "The UI tree is too big",
+        "Action Intelligence is off"
+      ],
+      "answer": 1,
+      "explanation": "Any widget hide on web ends the live call. Allow the journey's routes, or use a continuous group without delays."
+    },
+    {
+      "id": "w3q08",
+      "concept": "mobile-setup",
+      "question": "After changing React Native native dependencies, what is needed?",
+      "options": [
+        "A Metro reload",
+        "pod install and a full rebuild of the app",
+        "Nothing, changes apply live",
+        "A new API key"
+      ],
+      "answer": 1,
+      "explanation": "Native changes only take effect after installing pods and rebuilding; a Metro reload is not enough."
+    },
+    {
+      "id": "w3q09",
+      "concept": "debug-method",
+      "question": "Five checks fail during a client test. Which do you fix first?",
+      "options": [
+        "The easiest one",
+        "The last one in the chain",
+        "The first one that fails",
+        "All of them at once"
+      ],
+      "answer": 2,
+      "explanation": "Later checks often fail because of an earlier one. Fix the first failure, change one thing, and retest."
+    },
+    {
+      "id": "w3q10",
+      "concept": "browser-tools",
+      "question": "A ui-graph upload returns HTTP 200 with an HTML page. Is the upload successful?",
+      "options": [
+        "Yes, 200 means success",
+        "No, a valid acknowledgment needs counts like event_rows_written",
+        "Yes, if the cache is full",
+        "Only on Chrome"
+      ],
+      "answer": 1,
+      "explanation": "The JSON reply must include event_rows_written, flow_nodes_appended or flow_edges_appended. HTML is an invalid acknowledgment."
+    },
+    {
+      "id": "w3q11",
+      "concept": "diagnostics",
+      "question": "verifyIntegration returns ok with V9 skipped. What does that tell you about masking?",
+      "options": [
+        "Masking works",
+        "Nothing: V9 skips when the page has no masked field",
+        "Masking is broken",
+        "The SDK is offline"
+      ],
+      "answer": 1,
+      "explanation": "A skipped check has not proved anything. Add a safe masked test field to prove masking."
+    },
+    {
+      "id": "w3q12",
+      "concept": "network-errors",
+      "question": "The browser blocks a request with a CSP error. What do you tell the client?",
+      "options": [
+        "Turn off CSP while testing",
+        "Generate a new API key",
+        "Add the specific blocked host to the allowed rules, via their network owner",
+        "Reinstall the SDK"
+      ],
+      "answer": 2,
+      "explanation": "Find the blocked host and ask for that one rule. Never suggest disabling browser security."
+    },
+    {
+      "id": "w3q13",
+      "concept": "ui-tree",
+      "question": "In the UI Tree panel, what is the difference between CAPTURED and VISITED?",
+      "options": [
+        "They are the same",
+        "CAPTURED holds the screen's tree; VISITED only records navigation",
+        "VISITED holds the tree; CAPTURED is a screenshot",
+        "CAPTURED is for web, VISITED for mobile"
+      ],
+      "answer": 1,
+      "explanation": "VISITED proves the user navigated there. Only a CAPTURED event contains the controls."
+    },
+    {
+      "id": "w3q14",
+      "concept": "action-results",
+      "question": "The wire log shows 'published' for an action. What does that prove?",
+      "options": [
+        "The action succeeded",
+        "The app changed screen",
+        "Only that the message was accepted for delivery",
+        "The agent heard the user"
+      ],
+      "answer": 2,
+      "explanation": "Read mission_status and verification_result, then compare with the actual app."
+    },
+    {
+      "id": "w3q15",
+      "concept": "action-intelligence",
+      "question": "Voice works, but the agent can't tap anything. Which setting do you check first?",
+      "options": [
+        "Widget colours",
+        "Action Intelligence in Action config",
+        "The call's transcript",
+        "The voice model"
+      ],
+      "answer": 1,
+      "explanation": "Action Intelligence is the master switch for seeing and operating the app. Voice works without it."
+    },
+    {
+      "id": "w3q16",
+      "concept": "masking",
+      "question": "In Flutter, which setting stops the agent capturing and reading a sensitive screen?",
+      "options": [
+        "Hiding the button",
+        "dataCapture: false",
+        "disabledRoutes",
+        "Leaving the route out of enabledRoutes"
+      ],
+      "answer": 2,
+      "explanation": "Only disabledRoutes is the sensitive-screen barrier in Flutter. The others don't stop capture or reading."
+    },
+    {
+      "id": "w3q17",
+      "concept": "checklist",
+      "question": "Which one is enough for SDK sign-off on its own?",
+      "options": [
+        "A Connected badge",
+        "A green diagnostic run",
+        "Successful initialisation",
+        "None: each applicable checklist item needs evidence"
+      ],
+      "answer": 3,
+      "explanation": "Sign-off needs every applicable check passed with evidence, on the client's real devices."
+    },
+    {
+      "id": "w3q18",
+      "concept": "support-ticket",
+      "question": "What makes a support ticket good?",
+      "options": [
+        "It is short",
+        "Another engineer can reproduce the issue without a new discovery call",
+        "It includes the full API key",
+        "It has a full session log dump"
+      ],
+      "answer": 1,
+      "explanation": "Versions, steps, time, first failed check and sanitised evidence let anyone reproduce it. Never include keys."
+    },
+    {
+      "id": "w3g01",
+      "concept": "sdk-flow",
+      "question": "Which statement about a working voice conversation is true?",
+      "options": [
+        "It proves the whole integration works",
+        "It proves audio works, not screen capture or actions",
+        "It proves the UI tree is uploaded",
+        "It proves the user is identified"
+      ],
+      "answer": 1,
+      "explanation": "Voice, capture and actions each need their own evidence."
+    },
+    {
+      "id": "w3g02",
+      "concept": "versions",
+      "question": "The agent header auto-selected the newest appVersion. Why does that matter?",
+      "options": [
+        "It doesn't",
+        "The client may be testing a different build, so you could edit the wrong configuration",
+        "It resets the API key",
+        "It disables the widget"
+      ],
+      "answer": 1,
+      "explanation": "Match the exact appVersion the client is testing before reading or changing configuration."
+    },
+    {
+      "id": "w3g03",
+      "concept": "integration-steps",
+      "question": "When should USER_DATA with app_user_id be sent?",
+      "options": [
+        "Before initialisation",
+        "After initialisation and login",
+        "Only on logout",
+        "Never on web"
+      ],
+      "answer": 1,
+      "explanation": "Identity goes after the SDK is initialised and the user has logged in. At sign-out, log out and identify the next user."
+    },
+    {
+      "id": "w3g04",
+      "concept": "routes-visibility",
+      "question": "A React allow-list contains /orders/:id. Will the widget show on /orders/42?",
+      "options": [
+        "Yes",
+        "No, React matches real paths exactly; use /orders with matchMode startsWith",
+        "Only in Chrome",
+        "Only after login"
+      ],
+      "answer": 1,
+      "explanation": "Paths match exactly and case-sensitively. A pattern is not a real path."
+    },
+    {
+      "id": "w3g05",
+      "concept": "webview",
+      "question": "A web SDK inside a WebView has no audio, but the same page works in the phone's browser. Where next?",
+      "options": [
+        "Rewrite the web integration",
+        "Native microphone permission and the WebView's permission callback",
+        "Generate a new key",
+        "Disable certificate checks"
+      ],
+      "answer": 1,
+      "explanation": "If the browser works, the WebView layer is the problem: native permission and delegation."
+    },
+    {
+      "id": "w3g06",
+      "concept": "mobile-logs",
+      "question": "An Android release build shows no RevragEmbed logs. What does that mean?",
+      "options": [
+        "The SDK is broken",
+        "It's expected: reproduce with a debug build",
+        "Logcat is disconnected",
+        "The key is wrong"
+      ],
+      "answer": 1,
+      "explanation": "Release builds hide SDK logs. Use a debug build to read [Init], [Screen] and [Visibility]."
+    },
+    {
+      "id": "w3g07",
+      "concept": "network-errors",
+      "question": "The SDK gets a 401. What should you avoid doing straight away?",
+      "options": [
+        "Reading the response body",
+        "Checking the environment",
+        "Generating a new key",
+        "Checking allowed origins"
+      ],
+      "answer": 2,
+      "explanation": "401 can mean authentication, authorisation or origin policy. Read the response first."
+    },
+    {
+      "id": "w3g08",
+      "concept": "platform-evidence",
+      "question": "The UI Tree list for a screen shows captures from several people. How do you find your test?",
+      "options": [
+        "Pick the newest one",
+        "Filter Event Activity by the exact App user ID and time",
+        "Delete the others",
+        "Use the call transcript"
+      ],
+      "answer": 1,
+      "explanation": "The UI Tree list mixes users; Event Activity filters by user, agent and time."
+    },
+    {
+      "id": "w3g09",
+      "concept": "action-results",
+      "question": "The log says succeeded, but the app did not open the screen. What next?",
+      "options": [
+        "Retry the tap until it works",
+        "Capture the result and before/after images, then escalate the contradiction",
+        "Ignore it",
+        "Turn off Action Intelligence"
+      ],
+      "answer": 1,
+      "explanation": "Never blind-retry. A success that contradicts the app is a defect for engineering, with evidence."
+    },
+    {
+      "id": "w3g10",
+      "concept": "masking",
+      "question": "A widget is hidden on a sensitive screen. Is the screen safe from capture?",
+      "options": [
+        "Yes, hidden means no capture",
+        "Not necessarily: use the SDK's explicit masking and sensitive-screen controls",
+        "Yes on web only",
+        "Yes if voice is off"
+      ],
+      "answer": 1,
+      "explanation": "A hidden widget can still capture. Masking and sensitive-screen controls differ by SDK."
+    },
+    {
+      "id": "w3g11",
+      "concept": "checklist",
+      "question": "When can you mark a checklist item 'not applicable'?",
+      "options": [
+        "When it fails",
+        "When it is outside the agreed integration scope, such as screenshots on web",
+        "When the client is in a hurry",
+        "Never"
+      ],
+      "answer": 1,
+      "explanation": "Only scope decides 'not applicable'. A failing item stays a fail until fixed."
+    },
+    {
+      "id": "w3g12",
+      "concept": "worked-cases",
+      "question": "React shows 'no EmbedProvider mounted' on /plan, but initialisation succeeded. Most likely cause?",
+      "options": [
+        "The package is corrupt",
+        "A route rule hides the widget on /plan",
+        "The key expired",
+        "The microphone is blocked"
+      ],
+      "answer": 1,
+      "explanation": "The same warning appears when the widget is hidden on the current route. Check route visibility before reinstalling anything."
+    }
+  ],
+  "voice_quiz": [
+    {
+      "id": "w3v1",
+      "concept": "sdk-flow",
+      "prompt": "Explain the four things the RevRag SDK does in a client's app, and why a working voice call doesn't prove the integration is done.",
+      "look_for": [
+        "loads settings using the key and appVersion",
+        "shows the agent widget",
+        "reads the screen as a UI tree",
+        "runs actions and reports the result",
+        "voice, capture and actions are checked separately"
+      ]
+    },
+    {
+      "id": "w3v2",
+      "concept": "debug-method",
+      "prompt": "A client says the widget appears but the agent can't open the Plan screen. Walk me through how you would debug it.",
+      "look_for": [
+        "start at the first failing check",
+        "confirm the Plan control is in a fresh CAPTURED tree",
+        "check Action Intelligence and the Perform UI Action tool",
+        "read mission_status and verification_result",
+        "change one thing and retest with a clear pass condition"
+      ]
+    },
+    {
+      "id": "w3v3",
+      "concept": "support-ticket",
+      "prompt": "What goes into a good SDK support ticket, and what must never go into it?",
+      "look_for": [
+        "SDK version and appVersion",
+        "device, agent, environment, test user and time",
+        "steps, expected and actual result, first failed check",
+        "sanitised evidence such as the tree node or action result",
+        "no API keys, tokens or personal data"
+      ]
+    }
+  ],
+  "illustrations": []
+}

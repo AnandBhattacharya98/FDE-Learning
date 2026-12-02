@@ -504,6 +504,76 @@
       "topic": "APIs and HTTP",
       "week": 2,
       "lesson": "lesson-webhooks-preview"
+    },
+    {
+      "term": "SDK (RevRag embed SDK)",
+      "meaning": "The package a client installs in their app so the RevRag agent can appear, read the screen and act.",
+      "topic": "App building blocks",
+      "week": 3,
+      "lesson": "lesson-sdk-flow"
+    },
+    {
+      "term": "appVersion",
+      "meaning": "The client app's own build number, sent at startup. RevRag uses it to pick that build's configuration.",
+      "topic": "App building blocks",
+      "week": 3,
+      "lesson": "lesson-versions"
+    },
+    {
+      "term": "EmbedProvider",
+      "meaning": "The component that mounts the RevRag widget in a web or React Native app. Use exactly one, in a place that stays for the whole session.",
+      "topic": "App building blocks",
+      "week": 3,
+      "lesson": "lesson-react-setup"
+    },
+    {
+      "term": "USER_DATA / app_user_id",
+      "meaning": "The event that tells the SDK who the user is, sent after initialisation and login, with a stable user ID.",
+      "topic": "App building blocks",
+      "week": 3,
+      "lesson": "lesson-react-setup"
+    },
+    {
+      "term": "UI tree",
+      "meaning": "A structured list of the controls on a screen (ID, role, label, state, actions) that lets the agent see and act.",
+      "topic": "Voice AI",
+      "week": 3,
+      "lesson": "lesson-ui-tree"
+    },
+    {
+      "term": "Action Intelligence",
+      "meaning": "The platform switch that lets the agent see and operate the client's app. Voice can still work when it is off.",
+      "topic": "Voice AI",
+      "week": 3,
+      "lesson": "lesson-action-intelligence"
+    },
+    {
+      "term": "Perform UI Action",
+      "meaning": "The agent tool that requests a tap, typing, scrolling or another supported action in the app.",
+      "topic": "Voice AI",
+      "week": 3,
+      "lesson": "lesson-action-intelligence"
+    },
+    {
+      "term": "Event Activity",
+      "meaning": "The platform page (SDKs / Docs) listing every event the SDK sent, filterable by agent and app user ID.",
+      "topic": "Voice AI",
+      "week": 3,
+      "lesson": "lesson-platform-evidence"
+    },
+    {
+      "term": "Masking",
+      "meaning": "Hiding sensitive field values from what the SDK captures. Each SDK has its own explicit way to do it.",
+      "topic": "Security and sign-in",
+      "week": 3,
+      "lesson": "lesson-masking"
+    },
+    {
+      "term": "CSP (Content Security Policy)",
+      "meaning": "A browser rule listing which hosts a page may contact. Fix a block by allowing the specific host, never by turning CSP off.",
+      "topic": "Security and sign-in",
+      "week": 3,
+      "lesson": "lesson-network-errors"
     }
   ]
 }
