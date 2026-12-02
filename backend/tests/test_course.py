@@ -4,10 +4,10 @@ API = "/api/fde"
 W = f"{API}/weeks/week-01"
 
 
-def test_syllabus_lists_six_weeks_with_two_open(client):
+def test_syllabus_lists_six_weeks_with_three_open(client):
     c = client.get(f"{API}/course").json()
     assert [w["number"] for w in c["weeks"]] == [1, 2, 3, 4, 5, 6]
-    assert [w["open"] for w in c["weeks"]] == [True, True, False, False, False, False]
+    assert [w["open"] for w in c["weeks"]] == [True, True, True, False, False, False]
     assert c["weeks"][0]["modules"][0]["title"] == "Start here"
 
 

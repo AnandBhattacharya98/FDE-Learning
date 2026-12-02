@@ -13,7 +13,7 @@ def test_content_loads_and_is_complete():
 
 def test_week_list_and_detail_hide_answers(client):
     weeks = client.get("/api/fde/weeks").json()
-    assert [w["id"] for w in weeks] == ["week-01", "week-02"]
+    assert [w["id"] for w in weeks] == ["week-01", "week-02", "week-03"]
     week = client.get(W).json()
     assert "answer" not in week["quiz"][0]
     assert "explanation" not in week["quiz"][0]

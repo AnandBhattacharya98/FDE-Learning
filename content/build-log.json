@@ -1305,6 +1305,36 @@
           }
         ]
       }
+    },
+    {
+      "id": "week-03-sdk",
+      "date": "2026-12-02",
+      "title": "Week 3: the RevRag SDK, from the FDE runbook",
+      "pr": null,
+      "assignments": [],
+      "where": [
+        "content/week-03.json",
+        "content/course.json (weeks 3 and 4 swapped)",
+        "content/glossary.json (10 week-3 terms)"
+      ],
+      "how": [
+        "Built from the RevRag SDK FDE Detailed Runbook deck: 5 modules, 24 lessons, 18 practice and 12 graded questions, P4 and a voice quiz.",
+        "The graded quiz has its own questions, so the practice quizzes don't reveal its answers.",
+        "Telephony moved to week 4 in the syllabus; the God mode assignments are unchanged."
+      ],
+      "demo": {
+        "title": "Open week 3",
+        "lines": [
+          {
+            "kind": "cmd",
+            "text": "curl https://fde-learnings.onrender.com/api/fde/course"
+          },
+          {
+            "kind": "out",
+            "text": "{...\"id\":\"week-03\",\"title\":\"In-app agent: the RevRag SDK\",\"open\":true...}"
+          }
+        ]
+      }
     }
   ]
 }
