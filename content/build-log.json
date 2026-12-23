@@ -1335,6 +1335,37 @@
           }
         ]
       }
+    },
+    {
+      "id": "week-05-analytics",
+      "date": "2026-12-23",
+      "title": "Week 5: Did it work? Analytics for FDEs",
+      "pr": null,
+      "assignments": [],
+      "where": [
+        "content/week-05.json",
+        "content/course.json (week 5 replaced; AWS moved to week 7)",
+        "content/glossary.json (11 analytics terms)",
+        "frontend/src/pages/Home.jsx, Login.jsx (seven weeks)"
+      ],
+      "how": [
+        "Built from the 'Did it work? Analytics for FDEs' deck: 7 modules, 24 lessons, toolkits as readings, 14 practice and 12 graded questions, a one-page client analysis project and a voice quiz.",
+        "The graded quiz has its own questions; no quiz explanation is repeated word for word in a lesson, so the coach can't give answers away.",
+        "AWS, cloud and infosec moved from week 5 to a new week 7. The God mode assignments are unchanged."
+      ],
+      "demo": {
+        "title": "Open week 5",
+        "lines": [
+          {
+            "kind": "cmd",
+            "text": "curl https://fde-learnings.onrender.com/api/fde/course"
+          },
+          {
+            "kind": "out",
+            "text": "{...\"id\":\"week-05\",\"title\":\"Did it work? Analytics for FDEs\",\"open\":true...}"
+          }
+        ]
+      }
     }
   ]
 }
