@@ -74,7 +74,7 @@ export default function Home() {
           </svg>
           <span className="kicker">{course?.title || "FDE Training"} · {course?.weeks.length || 6} weeks</span>
           <h1 className="display" style={{ visibility: loaded ? "visible" : "hidden" }}>{totals.done ? "Welcome back" : "Welcome"}, {first}.</h1>
-          <p className="lead">{course?.subtitle || "Six weeks from how apps work to scoping a client's solution."}</p>
+          <p className="lead">{course?.subtitle || "Seven weeks from how apps work to scoping a client's solution."}</p>
           <div className="hero-actions">
             {nextWeek && (
               <Link className="btn primary" to={`/weeks/${nextWeek.id}`}>
@@ -133,7 +133,7 @@ export default function Home() {
         <div className="section-head">
           <div>
             <span className="eyebrow">Syllabus</span>
-            <h2 id="syllabus-heading" className="section-title">Six weeks, six builds</h2>
+            <h2 id="syllabus-heading" className="section-title">{course ? `${course.weeks.length} weeks` : "The weeks"}, one build at a time</h2>
           </div>
           <span className="small muted">{openWeeks.length} of {course?.weeks.length || 6} weeks open</span>
         </div>

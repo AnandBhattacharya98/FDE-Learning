@@ -1,6 +1,6 @@
 {
   "title": "FDE Training",
-  "subtitle": "Six weeks from how apps work to scoping a client's solution. Each week opens with a 1-hour kickoff; deliverables are due by Sunday of that week (weeks 1–2 are one block, due Sunday of week 2).",
+  "subtitle": "Seven weeks from how apps work to scoping a client's solution. Each week opens with a 1-hour kickoff; deliverables are due by Sunday of that week (weeks 1–2 are one block, due Sunday of week 2).",
   "weeks": [
     {
       "number": 1,
@@ -32,10 +32,10 @@
     },
     {
       "number": 5,
-      "id": null,
-      "title": "AWS, cloud and infosec",
-      "focus": "Lambda, DynamoDB, S3 and CloudWatch, hooks.revrag.ai routing, infosec basics and client questions",
-      "build": "P5: a Lambda that stores calls"
+      "id": "week-05",
+      "title": "Did it work? Analytics for FDEs",
+      "focus": "Proving what an agent adds: success metrics, trustworthy data, fair comparisons, real gaps vs luck, and ROI",
+      "build": "One page proving an agent's value for your own client"
     },
     {
       "number": 6,
@@ -43,6 +43,13 @@
       "title": "Docs, infosec and scoping",
       "focus": "Platform docs and infosec with the product team; scoping and solution design with customer success",
       "build": "No build: two 2-hour sessions"
+    },
+    {
+      "number": 7,
+      "id": null,
+      "title": "AWS, cloud and infosec",
+      "focus": "Lambda, DynamoDB, S3 and CloudWatch, hooks.revrag.ai routing, infosec basics and client questions",
+      "build": "P5: a Lambda that stores calls"
     }
   ]
 }

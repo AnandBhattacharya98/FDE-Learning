@@ -1,0 +1,1108 @@
+{
+  "id": "week-05",
+  "number": 5,
+  "title": "Did it work? Analytics for FDEs",
+  "goal": "Prove what your agent adds: define success, trust the data, compare fairly, separate real gaps from luck, and turn numbers into decisions.",
+  "due": "Sunday of week 5",
+  "kickoff": "60-minute session with real cases from our own clients",
+  "learn": [
+    "How to agree one success metric with a client and write it as one sentence",
+    "How to check the data before you explain a number",
+    "Why only a split by chance shows what the agent caused, and how to work out the range by hand",
+    "How to decide if a move matters, find where it broke, and tell the client in a sentence they can trust"
+  ],
+  "pass_percent": 80,
+  "modules": [
+    {
+      "id": "start",
+      "title": "Start here",
+      "summary": "What this week covers and how it's assessed.",
+      "items": [
+        {
+          "id": "overview",
+          "type": "overview",
+          "title": "Week overview"
+        }
+      ]
+    },
+    {
+      "id": "m1",
+      "title": "Why numbers matter",
+      "summary": "Results, ROI, and numbers that would have misled a client.",
+      "items": [
+        {
+          "id": "lesson-why-numbers",
+          "type": "lesson",
+          "title": "Only you can prove it works",
+          "ref": "why-numbers"
+        },
+        {
+          "id": "lesson-roi",
+          "type": "lesson",
+          "title": "ROI: what the agent adds",
+          "ref": "roi"
+        },
+        {
+          "id": "lesson-misleading",
+          "type": "lesson",
+          "title": "Numbers that would have misled",
+          "ref": "misleading-numbers"
+        },
+        {
+          "id": "practice-m1",
+          "type": "practice",
+          "title": "Practice quiz",
+          "refs": [
+            "w5q01",
+            "w5q02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m2",
+      "title": "What counts as success?",
+      "summary": "One result, one system, one group, one deadline.",
+      "items": [
+        {
+          "id": "lesson-success",
+          "type": "lesson",
+          "title": "Agree what success means",
+          "ref": "success-definition"
+        },
+        {
+          "id": "lesson-metric-sentence",
+          "type": "lesson",
+          "title": "Write every metric as one sentence",
+          "ref": "metric-sentence"
+        },
+        {
+          "id": "lesson-count-people",
+          "type": "lesson",
+          "title": "Count people, not calls",
+          "ref": "count-people"
+        },
+        {
+          "id": "practice-m2",
+          "type": "practice",
+          "title": "Practice quiz",
+          "refs": [
+            "w5q03",
+            "w5q04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m3",
+      "title": "Can I trust the data?",
+      "summary": "Match steps user by user, track the key button, catch bad data.",
+      "items": [
+        {
+          "id": "lesson-match-steps",
+          "type": "lesson",
+          "title": "Match the client's steps to ours",
+          "ref": "match-steps"
+        },
+        {
+          "id": "lesson-track-button",
+          "type": "lesson",
+          "title": "Track the button and its proof",
+          "ref": "track-button"
+        },
+        {
+          "id": "lesson-bad-data",
+          "type": "lesson",
+          "title": "When the data was wrong, not the agent",
+          "ref": "bad-data"
+        },
+        {
+          "id": "reading-m3-1",
+          "type": "reading",
+          "title": "Toolkit: where each answer lives",
+          "ref": "Data sources"
+        },
+        {
+          "id": "practice-m3",
+          "type": "practice",
+          "title": "Practice quiz",
+          "refs": [
+            "w5q05",
+            "w5q06"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m4",
+      "title": "Compared with what?",
+      "summary": "Holdouts, judging the right group, and self-selection.",
+      "items": [
+        {
+          "id": "lesson-holdout",
+          "type": "lesson",
+          "title": "Who goes without the agent",
+          "ref": "holdout"
+        },
+        {
+          "id": "lesson-given-not-used",
+          "type": "lesson",
+          "title": "Given the agent, not used it",
+          "ref": "given-not-used"
+        },
+        {
+          "id": "lesson-self-selection",
+          "type": "lesson",
+          "title": "Does calling double investing?",
+          "ref": "self-selection"
+        },
+        {
+          "id": "practice-m4",
+          "type": "practice",
+          "title": "Practice quiz",
+          "refs": [
+            "w5q07",
+            "w5q08"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m5",
+      "title": "Real, or luck?",
+      "summary": "Luck, ranges by hand, the right words, and planning a test.",
+      "items": [
+        {
+          "id": "lesson-luck",
+          "type": "lesson",
+          "title": "Identical groups still show a gap",
+          "ref": "luck"
+        },
+        {
+          "id": "lesson-range",
+          "type": "lesson",
+          "title": "Work out the range by hand",
+          "ref": "range-by-hand"
+        },
+        {
+          "id": "lesson-claims",
+          "type": "lesson",
+          "title": "Words that match the evidence",
+          "ref": "strength-of-claim"
+        },
+        {
+          "id": "lesson-test-planning",
+          "type": "lesson",
+          "title": "Plan the test before you run it",
+          "ref": "test-planning"
+        },
+        {
+          "id": "reading-m5-1",
+          "type": "reading",
+          "title": "Toolkit: the Google Sheets calculator",
+          "ref": "Sheets calculator"
+        },
+        {
+          "id": "practice-m5",
+          "type": "practice",
+          "title": "Practice quiz",
+          "refs": [
+            "w5q09",
+            "w5q10"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m6",
+      "title": "Should I care, and why did it move?",
+      "summary": "Noise vs signal, points that pay, the seven questions, finding the cause.",
+      "items": [
+        {
+          "id": "lesson-noise",
+          "type": "lesson",
+          "title": "Every number moves every day",
+          "ref": "noise-vs-signal"
+        },
+        {
+          "id": "lesson-points-to-pay",
+          "type": "lesson",
+          "title": "How many points pay for the agent",
+          "ref": "points-to-pay"
+        },
+        {
+          "id": "lesson-seven-questions",
+          "type": "lesson",
+          "title": "It moved: seven questions",
+          "ref": "seven-questions"
+        },
+        {
+          "id": "lesson-funnel-causes",
+          "type": "lesson",
+          "title": "Find where people stop, and why",
+          "ref": "funnel-and-causes"
+        },
+        {
+          "id": "reading-m6-1",
+          "type": "reading",
+          "title": "Toolkit: SQL for connect rate and funnels",
+          "ref": "SQL"
+        },
+        {
+          "id": "practice-m6",
+          "type": "practice",
+          "title": "Practice quiz",
+          "refs": [
+            "w5q11",
+            "w5q12"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m7",
+      "title": "Use it",
+      "summary": "Client-ready sentences, the send checklist, A/B tools and dashboards, real traps.",
+      "items": [
+        {
+          "id": "lesson-client-sentence",
+          "type": "lesson",
+          "title": "A sentence a client can trust",
+          "ref": "client-sentence"
+        },
+        {
+          "id": "lesson-send-checklist",
+          "type": "lesson",
+          "title": "Before you send any number",
+          "ref": "send-checklist"
+        },
+        {
+          "id": "lesson-ab-tools",
+          "type": "lesson",
+          "title": "A/B tools and first dashboards",
+          "ref": "ab-tools"
+        },
+        {
+          "id": "lesson-traps",
+          "type": "lesson",
+          "title": "Three traps from real cases",
+          "ref": "traps"
+        },
+        {
+          "id": "practice-m7",
+          "type": "practice",
+          "title": "Practice quiz",
+          "refs": [
+            "w5q13",
+            "w5q14"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "assessment",
+      "title": "Assessment",
+      "summary": "The graded quiz, your one-page client analysis, and a voice check.",
+      "items": [
+        {
+          "id": "graded-quiz",
+          "type": "quiz",
+          "title": "Graded quiz",
+          "refs": [
+            "w5g01",
+            "w5g02",
+            "w5g03",
+            "w5g04",
+            "w5g05",
+            "w5g06",
+            "w5g07",
+            "w5g08",
+            "w5g09",
+            "w5g10",
+            "w5g11",
+            "w5g12"
+          ]
+        },
+        {
+          "id": "project-analytics",
+          "type": "project",
+          "title": "Assignment: one page on your own client",
+          "ref": "A1"
+        },
+        {
+          "id": "voice-quiz",
+          "type": "voice",
+          "title": "Voice quiz",
+          "refs": [
+            "w5v1",
+            "w5v2",
+            "w5v3"
+          ]
+        }
+      ]
+    }
+  ],
+  "concepts": [
+    {
+      "id": "why-numbers",
+      "part": "Why numbers matter",
+      "title": "Only you can prove the agent works",
+      "summary": "Clients renew on results. The person with the number leads the conversation.",
+      "body": [
+        "Clients ask one thing: did it bring more business? A nice demo does not answer that.",
+        "Agents fail quietly. At Bachatt, one fee line on a payment screen put the agent group 4.2 points behind at one step. The numbers showed where to look.",
+        "You see all three sides: the client, the agent and the data. If you don't check, a wrong number goes out.",
+        "Without numbers you say 'I think so', get blamed for drops and argue opinions. With them you say '8 or 9 more payers in every 1,000 users', show that users without the agent fell too, and bring the step, the day and the loss.",
+        "Rule: if you cannot show it, the client cannot pay for it."
+      ]
+    },
+    {
+      "id": "roi",
+      "part": "Why numbers matter",
+      "title": "ROI: what the agent adds, divided by what it costs",
+      "summary": "Clients stay when we bring back 2 to 3 times what they pay us, and never below 2x.",
+      "body": [
+        "On top: the value of the extra conversions. That is conversions with the agent minus what would have happened without it.",
+        "Below: the cost of the agent, meaning all the minutes the client pays for, silent ones too.",
+        "Bachatt example: 7.20% of new users paid without the agent, 8.05% with it. 0.85 points of about 17,200 new users a day is about 146 extra payers a day.",
+        "The agent cost about ₹2.2 lakh a day (₹2.6 per 30 seconds), so one extra payer cost about ₹1,520. For 2x, a payer must be worth about ₹3,040 to Bachatt; for 3x, ₹4,560.",
+        "Rule: ask the client what one conversion is worth in week one. Without it there is no ROI."
+      ]
+    },
+    {
+      "id": "misleading-numbers",
+      "part": "Why numbers matter",
+      "title": "Check a good number as hard as a bad one",
+      "summary": "Two real numbers that would have misled a client, and the five questions that prevent it.",
+      "body": [
+        "'The agent brings 13% more payers' was really about 6.5%: the share of users with the agent changed in the middle of the test.",
+        "'GPT beats our small model, 23.4% to 20.6%' showed no measurable difference: the two ran in different weeks.",
+        "AI calling looked like it doubled investing (6.2% of users who talked for 30 seconds vs 2.8% who didn't pick up). It didn't, as the 'Compared with what?' module shows.",
+        "Ask five questions, in order, for every agent: What counts as success? Can I trust the data? Compared with what? Is the gap real, or luck? Should I care, and why did it move?"
+      ]
+    },
+    {
+      "id": "success-definition",
+      "part": "What counts as success?",
+      "title": "Agree what success means before you build",
+      "summary": "One result, one system, one group of users, one deadline. In writing.",
+      "body": [
+        "Ask the client: which one result makes this agent a success? Which system records it (app, backend or partner)? Which users count (new, returning or both)?",
+        "By when: same day, 7 days, any time? What is the rate today, without the agent? What is one conversion worth in rupees? Who sends us the data, and how often?",
+        "Then check the agent itself: its goal and its next-step line must lead to that same result.",
+        "If the client counts payments and the agent ends on 'any other questions?', we measure one thing and build another.",
+        "At Bachatt, 'conversion' for the same 128,288 new users could be 5.9%, 9.3%, 9.4% or 10.0% depending on whose step you count. Don't send a conversion number until you know which pair matches."
+      ]
+    },
+    {
+      "id": "metric-sentence",
+      "part": "What counts as success?",
+      "title": "Write every metric as one sentence",
+      "summary": "Who, did what, by when. If one part is missing, it isn't a metric yet.",
+      "body": [
+        "Of these people: users we called on 18–19 Dec who had not invested.",
+        "Did this: reached the status INVESTED.",
+        "Within this time: 48 hours from the first dial. Result: 355 ÷ 9,973 = 3.6%.",
+        "Change one word and the number changes. At PhonePe Wealth, 'talked' could mean one word or two or more replies: 7.5% of one-word users moved a step, 15.1% of real talkers did."
+      ]
+    },
+    {
+      "id": "count-people",
+      "part": "What counts as success?",
+      "title": "Count people, not calls or sessions",
+      "summary": "One person counts once.",
+      "body": [
+        "The same 30,989 Bachatt payers give three very different rates depending on the base.",
+        "Divided by 136,694 users who talked: 22.7%.",
+        "Divided by 243,889 conversations: 12.7%.",
+        "Divided by 919,754 agent sessions (including users who never spoke): 3.4%.",
+        "Always divide by people, so one busy user doesn't count many times."
+      ]
+    },
+    {
+      "id": "match-steps",
+      "part": "Can I trust the data?",
+      "title": "Match the client's steps to ours, user by user",
+      "summary": "Totals can agree by accident. User IDs cannot.",
+      "body": [
+        "Map each client step to the closest signal in our data, and note why it needs checking: a screen visit is not a backend event, and pressing 'create mandate' is not yet a mandate.",
+        "The outcome (for Bachatt, backend status INVESTED) is the one to test hardest.",
+        "Bachatt check: 96.7% of the client's conversions were in our data, and 99.9% of the ones we counted were real.",
+        "Do this matching by user ID, not by comparing totals."
+      ]
+    },
+    {
+      "id": "track-button",
+      "part": "Can I trust the data?",
+      "title": "Track the button that leads to the outcome, and its proof",
+      "summary": "For every button: shown, pressed, worked, or failed with a reason.",
+      "body": [
+        "Bachatt: Pay or approve the mandate (onboarding_pay_mandate_cta), proven by backend status INVESTED.",
+        "MoneyView: 'Confirm and proceed' on the loan plan, proven by the submit success screen.",
+        "Razorpay Rize: continue from basic details to payment. PhonePe Motor: the customer agrees to renew, proven in PhonePe's own data.",
+        "A press is not proof, and a missing press is not a failure: on 10 December, 4 MoneyView users submitted an application but only 3 had a recorded press."
+      ]
+    },
+    {
+      "id": "bad-data",
+      "part": "Can I trust the data?",
+      "title": "Four times the data was wrong, not the agent",
+      "summary": "Before you explain a number, match one figure with a second source.",
+      "body": [
+        "A clean zero: 0.0% reached the goal because the funnel watched one screen and the Pay button was on another. 2 of its 5 users had paid.",
+        "Only a slice: '36 investors' was really 1,055. The query timed out, was cut to the newest rows and read as the full 21 days.",
+        "A changed definition: silent calls jumped from 0.3% to 5% because a release changed how call length is saved. Counted the same way it was 7.2%, then 6.5%.",
+        "Missing events: 5 of 18 MoneyView visitors sent no events. They looked inactive; we just couldn't see them."
+      ]
+    },
+    {
+      "id": "holdout",
+      "part": "Compared with what?",
+      "title": "Agree who goes without the agent, from day one",
+      "summary": "Split users by chance, before the first one meets the agent.",
+      "body": [
+        "Everyone who could have the agent is put in a group by chance, and stays there: with the agent (target or treatment) or without (control or holdout).",
+        "Ask the client for: the group of every user ID, outcome counts for both groups every day, the split with its start date and every change, new and returning users kept apart, and who is left out and why.",
+        "Now you can say what the agent added: 8.05% minus 7.20% = +0.85 points, or 8 to 9 more payers per 1,000 users. 0.85 ÷ 7.20 = +11.8% relative.",
+        "Report both rates first, then points, then percent. Never a percent on its own."
+      ]
+    },
+    {
+      "id": "given-not-used",
+      "part": "Compared with what?",
+      "title": "Judge impact on who was given the agent, not who used it",
+      "summary": "People who open an agent were already more likely to convert.",
+      "body": [
+        "Given the agent: everyone chosen to have it. Use it to ask 'did it change the outcome?'",
+        "Saw it (shown on screen, or picked up): use it to ask 'is it showing up?'",
+        "Used it (asked a question, really talked): use it to ask 'is it helpful?'",
+        "At Bachatt the gap was +2.15 points counting only users our SDK saw, but +0.37 counting everyone given the agent. Report the second one."
+      ]
+    },
+    {
+      "id": "self-selection",
+      "part": "Compared with what?",
+      "title": "When users choose their own group, the gap isn't your effect",
+      "summary": "Calling looked like it doubled investing. A fair comparison showed no proven gain.",
+      "body": [
+        "Users sorted themselves: those who talked 30 seconds invested at 6.2%, no pickup 2.8%, hung up early 2.3%. Keen users stay on the line.",
+        "Chance decided: users on the call list invested at 2.86%, users held back at 2.78%. Almost the same.",
+        "We would have told the client calling doubles investing. It hadn't been shown to do anything yet.",
+        "Rule: if users chose their own group, the gap is not your effect."
+      ]
+    },
+    {
+      "id": "luck",
+      "part": "Real, or luck?",
+      "title": "Two identical groups still show a gap",
+      "summary": "More users means less luck. Ask how big luck could be before you believe a gap.",
+      "body": [
+        "In a simulation of two groups of 1,000 users both paying at 7.5%, gaps ran from −2 to +2 points by luck alone.",
+        "With Bachatt's real groups (30,425 and 120,476 users), luck never moved the gap past 0.4 points.",
+        "So a 1-point gap means little with 1,000 users and a lot with 100,000."
+      ]
+    },
+    {
+      "id": "range-by-hand",
+      "part": "Real, or luck?",
+      "title": "Work out the range by hand",
+      "summary": "Gap, give or take two wobbles. If the whole range is on one side of zero, luck is an unlikely reason.",
+      "body": [
+        "Without the agent: 2,190 of 30,425 paid (7.20%). With it: 9,695 of 120,476 (8.05%).",
+        "Step 1, how much luck could move each rate: √(rate × (100 − rate) ÷ users), in percent: 0.148 and 0.078.",
+        "Step 2, join them into one wobble (the standard error): √(0.148² + 0.078²) = 0.168.",
+        "Step 3, the range: 0.85 ± 2 × 0.168 = 0.51 to 1.19 points. Step 4, z = gap ÷ wobble = 5.1. Above 2 is probably not luck; above 3 is very unlikely luck.",
+        "Read the range, not the dot. A range that touches zero means 'not proven'. It never means 'no effect'."
+      ]
+    },
+    {
+      "id": "strength-of-claim",
+      "part": "Real, or luck?",
+      "title": "Pick words that match how you compared",
+      "summary": "Only a split by chance earns 'caused', and only when the range misses zero.",
+      "body": [
+        "Before and after: 'it changed after'.",
+        "Users who talked vs those who didn't: 'it goes with'.",
+        "Same kind of users side by side: 'it goes with, among similar users'.",
+        "Before and after against another group: 'we cannot tell', or 'it suggests' if the range misses zero.",
+        "Split by chance: 'it caused'."
+      ]
+    },
+    {
+      "id": "test-planning",
+      "part": "Real, or luck?",
+      "title": "Plan the test before you run it",
+      "summary": "Work out the users you need, fill a test card, then judge once.",
+      "body": [
+        "Users per group ≈ 16 × rate × (1 − rate) ÷ gap². Starting at 7%, catching a 1-point gap needs about 10,400 users per group; 0.5 points needs 41,700.",
+        "Half the gap needs four times the users. With 500 users a day per group, a 0.5-point test takes about 12 weeks.",
+        "The test card: one change, who and the split, one main metric, one thing that must not get worse, users and end date, what you'll do with each result, and when to stop early.",
+        "Don't peek: checking daily for 4 weeks turns a 5% chance of a false win into 27%."
+      ]
+    },
+    {
+      "id": "noise-vs-signal",
+      "part": "Should I care, and why did it move?",
+      "title": "Every number moves every day",
+      "summary": "A move smaller than its range is noise. A rise is judged the same way as a fall.",
+      "body": [
+        "Down 2.8 points in four days when luck could move it 1.5: care.",
+        "Down 0.3 points when luck could move it 1.8: ignore.",
+        "Real is not the same as worth acting on. Ask two questions: is it real, and is it big enough to pay for?",
+        "A real but tiny gap (payers heard 20.1 words a reply, others 20.9): note it and move on. A big but unproven gap (29.6% vs 22.7% with 27 users): get more users."
+      ]
+    },
+    {
+      "id": "points-to-pay",
+      "part": "Should I care, and why did it move?",
+      "title": "Know the points you need before you look at the points you got",
+      "summary": "Points needed for 2x ROI = 2 × cost per user ÷ value of one conversion.",
+      "body": [
+        "Bachatt: ₹2.2 lakh a day ÷ 17,200 users = about ₹12.9 per user.",
+        "If one payer is worth ₹2,000 you need 1.29 points for 2x, so Bachatt's 0.85 is not enough.",
+        "At ₹3,040 you need 0.85 (just 2x); at ₹5,000, 0.52 (more than 3x); at ₹10,000, 0.26 (more than 6x).",
+        "So the same gap can be a great result or a loss, depending on what a conversion is worth."
+      ]
+    },
+    {
+      "id": "seven-questions",
+      "part": "Should I care, and why did it move?",
+      "title": "It moved: seven questions, in this order",
+      "summary": "Same questions for a rise as for a fall. React to answers, not to a colour.",
+      "body": [
+        "Should you care? 1. Is the data complete and counted alike? If not, fix tracking first. 2. Is the move bigger than its range? If not, look again in a week. 3. Is it big enough to pay for? If not, note it.",
+        "Three yeses, so where did it break? 4. Did users without the agent hold steady? If not, look at the app, payments or backend.",
+        "5. Is it the same mix of users and app versions? If not, compare like with like.",
+        "6. Are calls connecting and people talking? If not, it's engineering, placement or the first line. 7. Does the agent lead them to the next step? If not, fix the prompt or the knowledge.",
+        "Example: one step fell from 84% to 52% overnight, in both groups. Stop at question 4: the cause is outside the agent (users were asked to create a mandate again)."
+      ]
+    },
+    {
+      "id": "funnel-and-causes",
+      "part": "Should I care, and why did it move?",
+      "title": "Find where people stop, then name the cause and the owner",
+      "summary": "Fix the step where people wanted to go on and could not. Name the cause before you touch the prompt.",
+      "body": [
+        "Bachatt funnel: 136,694 talked → 71,772 showed intent → 44,480 tried to pay → 30,989 paid → 19,593 finished KYC.",
+        "Read conversations to find the cause. Agent doesn't know or gets it wrong: knowledge gap, fixed by the FDE in the knowledge base. Answers a different question: understanding gap (prompt or model).",
+        "Good answer but no next step: conversation design (prompt). User asks for something the agent can't do: missing feature (product team).",
+        "User confused by the screen itself: journey problem (client, with our evidence). Silence, dropped call or wrong screen: technical failure (engineering).",
+        "Turn every finding into a decision: what we saw, the problem, why, what we change, why this first, and how we'll know. A finding with no change, test or clear 'leave it' isn't finished."
+      ]
+    },
+    {
+      "id": "client-sentence",
+      "part": "Use it",
+      "title": "Turn the result into a sentence a client can trust",
+      "summary": "Both rates, how you compared, the range, and what happens next.",
+      "body": [
+        "Not 'the agent improves conversion by 12%'. Instead: 'New sign-ups were split by chance for 7 days. 7.20% paid the same day without the agent, 8.05% with it: +0.85 points, range 0.52 to 1.18.'",
+        "Not 'calling doubles investing'. Instead: '2.86% of called users invested within 48 hours, against 2.78% held back. No proven gain yet. We'll read it again on the new lists.'",
+        "Not 'the small model is as good as GPT'. Instead: 'We cannot tell yet. The gap could be anywhere from −2.6 to +3.7 points.'",
+        "When the evidence is weak, say what looks promising, then offer the test that would prove it."
+      ]
+    },
+    {
+      "id": "send-checklist",
+      "part": "Use it",
+      "title": "The checklist before you send any number",
+      "summary": "If one check fails, say so in the same message as the number.",
+      "body": [
+        "Count: who, did what, by when; the base is everyone who could act; one person counts once.",
+        "Trust: it matches a second source; no unexplained zeros or jumps; split by type of user.",
+        "Compare: same days in both groups; split by chance, or say it wasn't; the end date was set first.",
+        "Decide: the range misses zero; it's big enough to pay for; the next step is written down."
+      ]
+    },
+    {
+      "id": "ab-tools",
+      "part": "Use it",
+      "title": "The two A/B tools, and dashboards to start with",
+      "summary": "First prove the agent beats no agent. Then find the better agent.",
+      "body": [
+        "Deployment A/B (in development): keeps a share of users without the agent, by chance, per app version. This gap is where your ROI starts.",
+        "Agent A/B test (in development): the live agent against up to 4 variants of prompt, voice or widget. This is how you raise the ROI.",
+        "You don't have to wait: Bachatt calling already holds back about 1 user in 5 on every list.",
+        "In-app dashboard: shown, opened, connected, talked, main button, outcome. Calling dashboard: dial quality, reached, real conversation, next step, callbacks kept, outcome.",
+        "Always split by screen, app version and new vs returning users (in-app), or by list, attempt number, caller number and prior behaviour (calling)."
+      ]
+    },
+    {
+      "id": "traps",
+      "part": "Use it",
+      "title": "Three traps from real cases",
+      "summary": "Compare day by day, split by type of user, and trace a drop step by step.",
+      "body": [
+        "When the mix changes, totals lie. If the share of users with the agent changes mid-test, Bachatt's dashboard said +13%; the share had grown from 25% to 80%, and the true lift was about 6.5%. Compare day by day, then average the gaps.",
+        "Averages hide groups: across all users, more conversations looked flat for payments. Among users who wanted to pay, every extra conversation went with fewer payments.",
+        "A drop that was the agent's fault: from 23 to 25 Nov the agent group fell up to 4.2 points at one step. Step, day, version, change: app 6.2.8 added a 'one time setup fee, non refundable' line that the agent repeated. 61% who heard it went on vs 79% of the rest."
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "group": "Data sources",
+      "items": [
+        {
+          "title": "call_logs",
+          "url": null,
+          "note": "Calls, length, attempts. One row per dial or session, not per person."
+        },
+        {
+          "title": "in_app_event_user_day",
+          "url": null,
+          "note": "Who saw the agent and who started. Ask for one day at a time."
+        },
+        {
+          "title": "interaction_event_fact",
+          "url": null,
+          "note": "Every event with its time: name, screen and time only, no event details."
+        },
+        {
+          "title": "embedded_context_table",
+          "url": null,
+          "note": "The client's own status, such as INVESTED. Very large: always filter on workspace, user and date."
+        },
+        {
+          "title": "The client's own A/B sheet",
+          "url": null,
+          "note": "Payments and the client's groups. Ask how they define 'user' before you compare."
+        }
+      ]
+    },
+    {
+      "group": "Sheets calculator",
+      "items": [
+        {
+          "title": "Paste into Google Sheets: users in column B, did-it in C, rate in D (=C/B); row 2 without the agent, row 3 with it",
+          "url": null,
+          "note": "Gap =D3-D2. Wobble =SQRT(D2*(1-D2)/B2 + D3*(1-D3)/B3). Range = gap ± 1.96 × wobble. z = gap ÷ wobble. p =2*(1-NORM.S.DIST(ABS(z),TRUE)). Users needed =16*D2*(1-D2)/gap^2. ROI = gap × users a day × value of one ÷ cost a day. Check with Bachatt's numbers: z ≈ 5.1, range ≈ 0.52 to 1.18 points."
+        },
+        {
+          "title": "Did it work? Analytics for FDEs (PDF deck)",
+          "url": null,
+          "note": "Internal: the full 60-minute session with every real case and chart."
+        }
+      ]
+    },
+    {
+      "group": "SQL",
+      "items": [
+        {
+          "title": "Connect rate by hour (call_logs)",
+          "url": null,
+          "note": "Group by EXTRACT(HOUR FROM start_time + INTERVAL '5 hours 30 minutes') and count dials and those with duration > 0. Times are UTC: add 5:30 for India. Filter on start_time, not created_at (that one times out)."
+        },
+        {
+          "title": "A funnel that follows the same people (interaction_event_fact)",
+          "url": null,
+          "note": "Per app_user_id take the first agent_visible, the first agent_conversation_started and the investment tap, then count users in order. Keep the window to a few hours and run it in slices; never swap the time limit for LIMIT."
+        }
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "A1",
+      "title": "One page on your own client",
+      "summary": "Prove what an agent adds for a client you work with, in one page a colleague could re-run.",
+      "steps": [
+        "The outcome, in writing: who, did what, by when, in which system. Add what one conversion is worth to the client.",
+        "The main button, tested: press it on a real phone, then find the press and the proof of the outcome for the same user ID.",
+        "One gap and its ROI: the rate with and without the agent, the range (use the Sheets calculator), then extra conversions × value ÷ cost.",
+        "One test card: who is held back and how, the users needed, and the end date."
+      ],
+      "done_when": "A colleague can re-run your page and get the same numbers.",
+      "submit": [
+        {
+          "id": "doc_url",
+          "label": "Link to your one-page analysis (Google Doc or Sheet, shared with view access)",
+          "kind": "url"
+        },
+        {
+          "id": "summary",
+          "label": "Your client sentence: both rates, how you compared, the range, and what happens next",
+          "kind": "text"
+        }
+      ],
+      "warning": "Use user IDs and aggregate numbers only. No customer names, phone numbers or other personal data."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "w5q01",
+      "concept": "roi",
+      "question": "Which number do you need from the client in week one to work out ROI?",
+      "options": [
+        "Their app version",
+        "What one conversion is worth to them",
+        "Their total users",
+        "Their brand colours"
+      ],
+      "answer": 1,
+      "explanation": "ROI = value of extra conversions ÷ cost. Without the value of one conversion there is no ROI."
+    },
+    {
+      "id": "w5q02",
+      "concept": "misleading-numbers",
+      "question": "A good-looking result comes in. What should you do?",
+      "options": [
+        "Send it straight away",
+        "Check it as hard as you'd check a bad one",
+        "Round it up",
+        "Wait a month"
+      ],
+      "answer": 1,
+      "explanation": "Two real Bachatt numbers (+13% lift, GPT beating our model) were wrong. Good numbers need the same checks."
+    },
+    {
+      "id": "w5q03",
+      "concept": "metric-sentence",
+      "question": "Which of these is a complete metric?",
+      "options": [
+        "Conversion rate",
+        "Users who invested",
+        "Users called on 18–19 Dec who had not invested, who reached INVESTED within 48 hours of the first dial",
+        "Investments per call"
+      ],
+      "answer": 2,
+      "explanation": "A metric names who, did what, and by when."
+    },
+    {
+      "id": "w5q04",
+      "concept": "count-people",
+      "question": "30,989 payers. Which base gives the honest rate?",
+      "options": [
+        "919,754 agent sessions",
+        "243,889 conversations",
+        "136,694 users who talked",
+        "Any of them"
+      ],
+      "answer": 2,
+      "explanation": "Count people, not calls or sessions. One person counts once."
+    },
+    {
+      "id": "w5q05",
+      "concept": "match-steps",
+      "question": "Your total and the client's total for conversions agree. Is the data proven?",
+      "options": [
+        "Yes",
+        "No: totals can agree by accident; match user by user",
+        "Only if both are above 1,000",
+        "Only on weekdays"
+      ],
+      "answer": 1,
+      "explanation": "Match by user ID. At Bachatt, 96.7% of the client's conversions were in our data."
+    },
+    {
+      "id": "w5q06",
+      "concept": "bad-data",
+      "question": "The funnel shows 0.0% reaching the goal. What do you check first?",
+      "options": [
+        "Rewrite the prompt",
+        "Whether the data is complete, e.g. the goal button is on a screen the funnel doesn't watch",
+        "Switch models",
+        "Tell the client the agent failed"
+      ],
+      "answer": 1,
+      "explanation": "A clean zero is often a tracking gap. Match one figure with a second source first."
+    },
+    {
+      "id": "w5q07",
+      "concept": "given-not-used",
+      "question": "Which group should you report the agent's impact on?",
+      "options": [
+        "Users who used it",
+        "Users who saw it",
+        "Everyone given the agent",
+        "Users who paid"
+      ],
+      "answer": 2,
+      "explanation": "People who open an agent were already more likely to convert. Judge impact on everyone given it."
+    },
+    {
+      "id": "w5q08",
+      "concept": "self-selection",
+      "question": "Users who talked 30 s invested at 6.2%, no-pickups at 2.8%. Does calling double investing?",
+      "options": [
+        "Yes",
+        "Not shown: users chose their own group; the random holdout showed 2.86% vs 2.78%",
+        "Yes, if the calls were long",
+        "No, calling hurts"
+      ],
+      "answer": 1,
+      "explanation": "Keen users stay on the line. Only a split by chance shows the effect."
+    },
+    {
+      "id": "w5q09",
+      "concept": "range-by-hand",
+      "question": "A gap's 95% range is −0.8 to +3.8 points. What do you say?",
+      "options": [
+        "It works",
+        "It has no effect",
+        "Not proven yet",
+        "It's negative"
+      ],
+      "answer": 2,
+      "explanation": "When the range crosses zero the gap is unproven, which is not the same as showing there is no effect."
+    },
+    {
+      "id": "w5q10",
+      "concept": "test-planning",
+      "question": "You want to catch a gap half as big as planned. How many users do you need?",
+      "options": [
+        "The same",
+        "Twice as many",
+        "Four times as many",
+        "Half as many"
+      ],
+      "answer": 2,
+      "explanation": "Users needed grows with 1 ÷ gap². Half the gap needs four times the users."
+    },
+    {
+      "id": "w5q11",
+      "concept": "seven-questions",
+      "question": "Conversion fell overnight in both the agent and no-agent groups. Where do you look?",
+      "options": [
+        "The agent's prompt",
+        "Outside the agent: app, payments or backend",
+        "The voice model",
+        "Nowhere, it's luck"
+      ],
+      "answer": 1,
+      "explanation": "If the group without the agent fell too, look outside the agent."
+    },
+    {
+      "id": "w5q12",
+      "concept": "funnel-and-causes",
+      "question": "The agent answers well but users don't take the next step. Whose fix is it?",
+      "options": [
+        "Engineering",
+        "Product team",
+        "The FDE: conversation design in the prompt",
+        "The client"
+      ],
+      "answer": 2,
+      "explanation": "Good answer, no next step is a conversation-design problem the FDE fixes in the prompt."
+    },
+    {
+      "id": "w5q13",
+      "concept": "client-sentence",
+      "question": "Which client sentence is best?",
+      "options": [
+        "The agent improves conversion by 12%",
+        "7.20% without, 8.05% with the agent, split by chance for 7 days: +0.85 points, range 0.52 to 1.18",
+        "Conversion is up a lot",
+        "It works great"
+      ],
+      "answer": 1,
+      "explanation": "A trustworthy client sentence gives both rates, says how the groups were compared, gives the range and the next step."
+    },
+    {
+      "id": "w5q14",
+      "concept": "traps",
+      "question": "The share of users with the agent grew from 25% to 80% mid-test. How do you measure lift?",
+      "options": [
+        "Compare the totals",
+        "Compare day by day, then average the gaps",
+        "Only use the last day",
+        "Ignore the change"
+      ],
+      "answer": 1,
+      "explanation": "When the mix changes, totals lie. Compare day by day."
+    },
+    {
+      "id": "w5g01",
+      "concept": "success-definition",
+      "question": "The client counts payments, and the agent ends each chat with 'any other questions?'. What's wrong?",
+      "options": [
+        "Nothing",
+        "We measure one thing and build another: the agent should lead to payment",
+        "The agent is too polite",
+        "The client should count chats"
+      ],
+      "answer": 1,
+      "explanation": "The agent's goal and next-step line must lead to the result the client counts."
+    },
+    {
+      "id": "w5g02",
+      "concept": "metric-sentence",
+      "question": "Two analysts report 7.5% and 15.1% for the same users who 'talked'. Most likely reason?",
+      "options": [
+        "One made a maths mistake",
+        "'Talked' was defined differently (one word vs two or more replies)",
+        "Different weeks",
+        "Different models"
+      ],
+      "answer": 1,
+      "explanation": "Change one word in the metric sentence and the number changes."
+    },
+    {
+      "id": "w5g03",
+      "concept": "track-button",
+      "question": "4 users submitted an application but only 3 have a recorded button press. Conclusion?",
+      "options": [
+        "One submission is fake",
+        "A missing press is not a failure; check the proof of the outcome",
+        "The button is broken",
+        "Remove that user"
+      ],
+      "answer": 1,
+      "explanation": "For every button track shown, pressed, worked, failed. A press is not proof; a missing press is not failure."
+    },
+    {
+      "id": "w5g04",
+      "concept": "holdout",
+      "question": "When should users be split into with-agent and without-agent groups?",
+      "options": [
+        "After the first week",
+        "By chance, before the first user meets the agent",
+        "Only for returning users",
+        "When results look bad"
+      ],
+      "answer": 1,
+      "explanation": "Split by chance from day one, and keep users in their group."
+    },
+    {
+      "id": "w5g05",
+      "concept": "holdout",
+      "question": "Without the agent 7.20%, with it 8.05%. Which report is right?",
+      "options": [
+        "+11.8% only",
+        "+0.85 points only",
+        "7.20% vs 8.05%: +0.85 points (+11.8% relative)",
+        "8.05%"
+      ],
+      "answer": 2,
+      "explanation": "Both rates first, then points, then percent. Never a percent on its own."
+    },
+    {
+      "id": "w5g06",
+      "concept": "luck",
+      "question": "Two groups of 1,000 users each pay at the same true rate. Could you see a 1.5-point gap?",
+      "options": [
+        "No, never",
+        "Yes, luck alone can do that at this size",
+        "Only on weekends",
+        "Only with calling"
+      ],
+      "answer": 1,
+      "explanation": "With 1,000 users per group, luck moved gaps from −2 to +2 points in the simulation."
+    },
+    {
+      "id": "w5g07",
+      "concept": "strength-of-claim",
+      "question": "A before-and-after comparison shows payments rose. What may you say?",
+      "options": [
+        "It caused the rise",
+        "It changed after",
+        "It proves the agent works",
+        "It doubled"
+      ],
+      "answer": 1,
+      "explanation": "Only a split by chance earns 'caused'."
+    },
+    {
+      "id": "w5g08",
+      "concept": "test-planning",
+      "question": "Why fill the test card and fix the end date before starting?",
+      "options": [
+        "It's paperwork",
+        "Checking daily and stopping on a good day inflates false wins (5% to 27%)",
+        "The client insists",
+        "It makes the test shorter"
+      ],
+      "answer": 1,
+      "explanation": "Peeking turns a 5% false-win chance into 27% over 4 weeks. Judge once, at the set end date."
+    },
+    {
+      "id": "w5g09",
+      "concept": "noise-vs-signal",
+      "question": "A rate drops 0.3 points overnight; luck could move it 1.8. What do you do?",
+      "options": [
+        "Rewrite the prompt",
+        "Escalate",
+        "Ignore it: it's smaller than its range",
+        "Tell the client"
+      ],
+      "answer": 2,
+      "explanation": "0.3 points is well inside the 1.8 points luck could move it, so it is noise, not a signal."
+    },
+    {
+      "id": "w5g10",
+      "concept": "points-to-pay",
+      "question": "One payer is worth ₹2,000 and you need 1.29 points for 2x. The gap is 0.85. Verdict?",
+      "options": [
+        "More than 3x",
+        "Not enough for 2x",
+        "Exactly 2x",
+        "Can't tell"
+      ],
+      "answer": 1,
+      "explanation": "Know the points you need before you look at the points you got."
+    },
+    {
+      "id": "w5g11",
+      "concept": "traps",
+      "question": "Users who got short replies paid more often. Can you say short replies cause payments?",
+      "options": [
+        "Yes",
+        "Not yet: it goes with payment; test by capping replies for a random half",
+        "No, never",
+        "Only for new users"
+      ],
+      "answer": 1,
+      "explanation": "Users with simple questions may get short replies. Only a split by chance can show cause."
+    },
+    {
+      "id": "w5g12",
+      "concept": "ab-tools",
+      "question": "Which comes first?",
+      "options": [
+        "Find the best agent variant",
+        "Prove the agent beats no agent",
+        "Change the voice",
+        "Build a dashboard"
+      ],
+      "answer": 1,
+      "explanation": "First prove the agent beats no agent (deployment A/B). Then find the better agent."
+    }
+  ],
+  "voice_quiz": [
+    {
+      "id": "w5v1",
+      "concept": "roi",
+      "prompt": "Explain how you would work out the ROI of an agent for a client, and what you need to ask them first.",
+      "look_for": [
+        "extra conversions with the agent minus without it",
+        "value of one conversion, asked in week one",
+        "cost of all minutes, silent ones too",
+        "aim for 2 to 3x, never below 2x"
+      ]
+    },
+    {
+      "id": "w5v2",
+      "concept": "self-selection",
+      "prompt": "Users who talked to our calling agent invested twice as often as users who didn't pick up. Would you tell the client calling doubles investing? Why or why not?",
+      "look_for": [
+        "no, users chose their own group",
+        "keen users stay on the line",
+        "compare a random held-back group",
+        "the held-back comparison showed no proven gain"
+      ]
+    },
+    {
+      "id": "w5v3",
+      "concept": "seven-questions",
+      "prompt": "Conversion fell overnight. Walk me through how you decide whether it was the agent.",
+      "look_for": [
+        "check the data is complete first",
+        "is the move bigger than its range",
+        "is it big enough to matter",
+        "did the no-agent group fall too",
+        "same mix of users and versions, then calls and next steps"
+      ]
+    }
+  ],
+  "illustrations": []
+}

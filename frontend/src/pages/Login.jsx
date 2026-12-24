@@ -4,7 +4,7 @@ import { api, BASE } from "../api.js";
 import { useAuth } from "../auth.jsx";
 
 const POINTS = [
-  "Six weeks, from how apps work to scoping a client's voice agent",
+  "Seven weeks, from how apps work to scoping a client's voice agent",
   "A project to ship every week, graded against a rubric",
   "A voice coach that quizzes you the way a client would",
 ];

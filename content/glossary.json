@@ -574,6 +574,83 @@
       "topic": "Security and sign-in",
       "week": 3,
       "lesson": "lesson-network-errors"
+    },
+    {
+      "term": "Lift",
+      "meaning": "The gap between with and without the agent. Always ask: in points or in percent?",
+      "topic": "Analytics",
+      "week": 5,
+      "lesson": "lesson-holdout"
+    },
+    {
+      "term": "Control and target (holdout and treatment)",
+      "meaning": "The group kept without the agent, and the group given it, chosen by chance.",
+      "topic": "Analytics",
+      "week": 5,
+      "lesson": "lesson-holdout"
+    },
+    {
+      "term": "Standard error (the wobble)",
+      "meaning": "How much luck usually moves a number. Smaller with more users.",
+      "topic": "Analytics",
+      "week": 5,
+      "lesson": "lesson-range"
+    },
+    {
+      "term": "Confidence interval (the range)",
+      "meaning": "The range where the true gap probably sits. If it touches zero, the gap is not proven.",
+      "topic": "Analytics",
+      "week": 5,
+      "lesson": "lesson-range"
+    },
+    {
+      "term": "Statistically significant",
+      "meaning": "Bigger than luck usually makes. It does not mean important or big enough to pay for.",
+      "topic": "Analytics",
+      "week": 5,
+      "lesson": "lesson-claims"
+    },
+    {
+      "term": "z and p",
+      "meaning": "Two ways of saying how unlikely luck is: z above 2 is probably real, above 3 very unlikely luck. Give clients the range, not z or p.",
+      "topic": "Analytics",
+      "week": 5,
+      "lesson": "lesson-range"
+    },
+    {
+      "term": "Power",
+      "meaning": "The chance a test catches a gap that is really there. Plan users per group before you start.",
+      "topic": "Analytics",
+      "week": 5,
+      "lesson": "lesson-test-planning"
+    },
+    {
+      "term": "Median",
+      "meaning": "The middle value. Use it for time and money, where a few big values pull the average up.",
+      "topic": "Analytics",
+      "week": 5,
+      "lesson": "lesson-noise"
+    },
+    {
+      "term": "Confounder",
+      "meaning": "Something else that differs between the groups, such as the week, that could explain the gap.",
+      "topic": "Analytics",
+      "week": 5,
+      "lesson": "lesson-misleading"
+    },
+    {
+      "term": "Selection bias",
+      "meaning": "Users chose their own group (e.g. who picked up), so the groups were different from the start.",
+      "topic": "Analytics",
+      "week": 5,
+      "lesson": "lesson-self-selection"
+    },
+    {
+      "term": "ROI (return on investment)",
+      "meaning": "Value of the extra conversions the agent brings, divided by what the agent costs. Aim for 2 to 3x.",
+      "topic": "Analytics",
+      "week": 5,
+      "lesson": "lesson-roi"
     }
   ]
 }
