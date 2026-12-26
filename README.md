@@ -15,6 +15,7 @@ a multiple-choice quiz and a LiveKit voice quiz.
 | `docs/build-plan.md` | The 11-step build list and how this merges into sunny-side later. |
 | `docs/week-01-02.md` | Weeks 1–2 in plain words: CRUD, APIs, the database, both "Done when" checks with curl steps, and a dictionary. |
 | `docs/google-sign-in.md` | Turning on "Sign in with Google": Google Cloud setup and env vars. |
+| `docs/revrag-sdk.md` | The RevRag in-app agent (embed SDK 3.x): what to get from the tech team, where each value goes, how to switch it on. |
 
 ## Run it on your laptop
 
