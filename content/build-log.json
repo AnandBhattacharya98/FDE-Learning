@@ -1366,6 +1366,44 @@
           }
         ]
       }
+    },
+    {
+      "id": "revrag-sdk",
+      "date": "2026-12-26",
+      "title": "The RevRag in-app agent (embed SDK 3.0.1) on this site",
+      "pr": null,
+      "assignments": [
+        "w4-p4"
+      ],
+      "where": [
+        "frontend/src/revrag.js",
+        "frontend/src/main.jsx",
+        "frontend/src/auth.jsx",
+        "backend/app/api.py (/revrag-session)",
+        "docs/revrag-sdk.md"
+      ],
+      "how": [
+        "Off until VITE_REVRAG_AGENT_ID is set; the SDK loads in its own chunk only then.",
+        "Our backend mints a short-lived RevRag session token for the signed-in learner with REVRAG_SERVER_KEY; the key never reaches the browser.",
+        "setUser on sign-in and sign-out; which screens show the agent is set per screen (URL path) on the RevRag dashboard."
+      ],
+      "demo": {
+        "title": "Switch it on",
+        "lines": [
+          {
+            "kind": "note",
+            "text": "Render: REVRAG_SERVER_KEY. Vercel: VITE_REVRAG_AGENT_ID. Then add screen rules on the RevRag dashboard and talk to the agent."
+          }
+        ]
+      },
+      "status_updates": [
+        {
+          "assignment": "w4-p4",
+          "status": "doing",
+          "note": "SDK integrated into the P1 site behind a switch; waiting for the staging agent id and server key to test a conversation.",
+          "at": "2026-12-26T00:00:00Z"
+        }
+      ]
     }
   ]
 }

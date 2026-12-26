@@ -2,6 +2,7 @@
 from datetime import timedelta
 
 import hmac
+import httpx
 import time
 import json
 
@@ -257,3 +258,24 @@ def record_voice_result(week_id: str, body: VoiceResult, x_worker_key: str = Hea
                        score=body.score, total=body.total, answers=body.notes))
     db.commit()
     return {"ok": True}
+
+
+# ---------- RevRag embed SDK: a session token for the signed-in user ----------
+
+@router.post("/revrag-session")
+def revrag_session(user: User = Depends(current_user)):
+    """The SDK in the browser calls this to get a short-lived token naming the signed-in user.
+    The server key stays here. Never pass RevRag's 401 on: the SDK reads 401 as 'signed out'."""
+    s = get_settings()
+    if not s.revrag_server_key:
+        raise HTTPException(503, "The in-app agent isn't set up on this server (REVRAG_SERVER_KEY).")
+    try:
+        r = httpx.post(f"{s.revrag_api_url}/embedded-agent/sessions", timeout=10,
+                       headers={"Authorization": f"Bearer {s.revrag_server_key}", "Content-Type": "application/json"},
+                       json={"app_user_id": str(user.id)})
+    except httpx.HTTPError:
+        raise HTTPException(502, "Couldn't reach RevRag.")
+    if r.status_code != 200:
+        raise HTTPException(502, f"RevRag answered {r.status_code}.")
+    data = r.json()
+    return {"session_token": data.get("session_token"), "expires_in": data.get("expires_in")}

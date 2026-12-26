@@ -94,3 +94,30 @@ def test_voice_result_requires_worker_key(client, auth):
     assert client.post(url, json=body, headers={"x-worker-key": "test-worker-key"}).status_code == 201
     prog = client.get(f"{W}/progress", headers=headers).json()
     assert prog["voice_quiz"] == {"best": {"score": 5, "total": 7}, "attempts": 1}
+
+
+def test_revrag_session_token(client, auth, monkeypatch):
+    import httpx
+
+    from app import api as api_mod
+    from app.config import get_settings
+
+    headers, _ = auth
+    url = "/api/fde/revrag-session"
+    assert client.post(url).status_code == 401
+    monkeypatch.setattr(get_settings(), "revrag_server_key", "")
+    assert client.post(url, headers=headers).status_code == 503
+    monkeypatch.setattr(get_settings(), "revrag_server_key", "rvsk_test")
+    sent = {}
+
+    def fake_post(u, **kw):
+        sent.update(url=u, **kw)
+        return httpx.Response(200, json={"session_token": "tok", "expires_in": 600})
+
+    monkeypatch.setattr(api_mod.httpx, "post", fake_post)
+    body = client.post(url, headers=headers).json()
+    assert body == {"session_token": "tok", "expires_in": 600}
+    assert sent["url"].endswith("/embedded-agent/sessions") and sent["headers"]["Authorization"] == "Bearer rvsk_test"
+    assert sent["json"]["app_user_id"]
+    monkeypatch.setattr(api_mod.httpx, "post", lambda u, **kw: httpx.Response(401, json={}))
+    assert client.post(url, headers=headers).status_code == 502  # never pass RevRag's 401 on
