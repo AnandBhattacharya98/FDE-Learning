@@ -55,6 +55,10 @@ class Settings:
         # Ask the coach: with an Anthropic key the coach writes answers with Claude; without one it
         # still answers by quoting the best-matching course passages.
         self.anthropic_api_key = (os.getenv("ANTHROPIC_API_KEY") or "").strip()
+        # RevRag embed SDK (the in-app agent on this site). The server key mints session tokens and
+        # never reaches the browser; the API host is only for a staging or custom RevRag host.
+        self.revrag_server_key = (os.getenv("REVRAG_SERVER_KEY") or "").strip()
+        self.revrag_api_url = (os.getenv("REVRAG_API_URL") or "https://embed.revrag.ai").rstrip("/")
         self.coach_model = (os.getenv("COACH_MODEL") or "claude-haiku-5-5").strip()
         self.coach_hourly_limit = int(os.getenv("COACH_HOURLY_LIMIT") or 40)
         # God mode: comma-separated emails allowed into the admin dashboard. They must also

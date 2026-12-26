@@ -46,3 +46,7 @@ services:
         sync: false
       - key: GRADER_CALLBACK_KEY
         sync: false
+      - key: REVRAG_SERVER_KEY
+        sync: false
+      - key: REVRAG_API_URL
+        sync: false
