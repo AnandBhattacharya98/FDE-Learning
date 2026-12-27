@@ -5,7 +5,6 @@ import { useAuth } from "./auth.jsx";
 import Login from "./pages/Login.jsx";
 import AuthCallback from "./pages/AuthCallback.jsx";
 import Home from "./pages/Home.jsx";
-import Coach from "./components/Coach.jsx";
 
 // Pages off the landing path download only when first opened.
 const Week = lazy(() => import("./pages/Week.jsx"));
@@ -105,7 +104,6 @@ export default function App() {
           </Suspense>
         </main>
       </div>
-      {user && <Coach />}
     </>
   );
 }

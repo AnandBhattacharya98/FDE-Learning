@@ -49,7 +49,7 @@ function Overview({ data, go }) {
       </section>
       <section className="tc-card" aria-labelledby="ask-h">
         <h2 id="ask-h">What learners ask the coach</h2>
-        <p className="muted small">The latest questions to Ask the coach. Repeats are a sign a lesson needs more.</p>
+        <p className="muted small">Questions learners asked the old course coach. Repeats are a sign a lesson needs more.</p>
         {data.coach_questions.length === 0 ? <p className="tc-empty">No questions yet.</p> : (
           <ul className="tc-feed">
             {data.coach_questions.map((q, i) => (
