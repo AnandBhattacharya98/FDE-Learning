@@ -25,17 +25,17 @@
     },
     {
       "number": 4,
-      "id": null,
-      "title": "Telephony agent",
-      "focus": "How LLMs work, using Claude Code well, MCP, tools and RAG, the campaign call lifecycle, SIP and telephony",
-      "build": "P3: a post-call webhook from P2 to P1"
-    },
-    {
-      "number": 5,
       "id": "week-05",
       "title": "Did it work? Analytics for FDEs",
       "focus": "Proving what an agent adds: success metrics, trustworthy data, fair comparisons, real gaps vs luck, and ROI",
       "build": "One page proving an agent's value for your own client"
+    },
+    {
+      "number": 5,
+      "id": "week-04",
+      "title": "Telephony agent",
+      "focus": "How LLMs work, using Claude Code well, MCP, tools and RAG, the campaign call lifecycle, SIP and telephony",
+      "build": "P3: a post-call webhook from P2 to P1"
     },
     {
       "number": 6,
