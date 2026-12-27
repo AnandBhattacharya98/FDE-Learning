@@ -196,10 +196,9 @@ def load_glossary() -> list[GlossaryTerm]:
 def load_course() -> Course:
     path = get_settings().content_dir / "course.json"
     course = Course.model_validate(json.loads(path.read_text(encoding="utf-8")))
-    weeks = load_weeks()
-    for w in course.weeks:
-        if w.id is not None and w.id not in weeks:
-            raise ValueError(f"course.json points to missing week {w.id!r}")
+    ids = [w.id or f"week-{w.number:02d}" for w in course.weeks]
+    if len(ids) != len(set(ids)) or not set(load_weeks()) <= set(ids):
+        raise ValueError("course.json week ids must be unique and cover every week-*.json")
     return course
 
 
